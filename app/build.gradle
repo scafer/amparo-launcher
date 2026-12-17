@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Play Store signing key: keystore.properties (kept out of git), see PLAY.md.
+def keyProps = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+
+android {
+    namespace 'io.github.scafer.amparo'
+    compileSdk 36
+
+    defaultConfig {
+        // Must not change after the first Play Store release.
+        applicationId 'io.github.scafer.amparo'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile rootProject.file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (keyFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    // Declares the languages to Android: each person can choose the app language in the phone settings.
+    androidResources {
+        generateLocaleConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError true
+        warningsAsErrors false
+        checkReleaseBuilds true
+    }
+}
+
+// No external dependencies: only the Android framework. No ads, no tracking.

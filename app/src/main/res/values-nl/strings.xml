@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Amparo Launcher</string>
+    <string name="listener_label">Amparo Launcher – WhatsApp- en Telegram-oproepen</string>
+    <string name="notif_active">Amparo is actief</string>
+    <string name="list_tiles">Maximaal 6 mensen, met foto en naam. Bij aantikken wordt gevraagd hoe te bellen: gewoon, WhatsApp of Telegram.</string>
+    <string name="list_auto">Oproepen van deze mensen (gewoon, WhatsApp en Telegram) worden vanzelf opgenomen, op de luidspreker.</string>
+    <string name="list_family">Maximaal 5 mensen. Ze krijgen een sms als de telefoon vele uren niet gebruikt wordt of de batterij bijna leeg is.</string>
+    <string name="f_name">Naam van de persoon (staat in de sms)</string>
+    <string name="f_pin">Pincode van de familie om deze instellingen te openen (verplicht, 4 of meer cijfers)</string>
+    <string name="f_hours">Uren zonder gebruik tot de waarschuwing</string>
+    <string name="f_quiet_start">Begin van de slaapuren (0–23)</string>
+    <string name="f_quiet_end">Einde van de slaapuren (0–23)</string>
+    <string name="f_delay">Seconden voor het opnemen (0–20)</string>
+    <plurals name="sent_n">
+        <item quantity="one">Sms verstuurd naar %d nummer</item>
+        <item quantity="other">Sms verstuurd naar %d nummers</item>
+    </plurals>
+    <string name="send_failed">Versturen mislukt</string>
+    <string name="add_from_contacts">+ Toevoegen uit contacten</string>
+    <string name="create_contact">+ Nieuw contact maken</string>
+    <string name="max_n">Maximaal %d</string>
+    <string name="cant_open_contacts">Contacten openen mislukt</string>
+    <string name="cant_create_contact">Contact maken mislukt</string>
+    <string name="nobody">(niemand)</string>
+    <string name="options">Opties</string>
+    <string name="remove">Verwijderen</string>
+    <string name="remove_q">%s verwijderen?</string>
+    <string name="cancel">Annuleren</string>
+    <string name="save">Opslaan</string>
+    <string name="ok">OK</string>
+    <string name="all_ways">Alle manieren van bellen</string>
+    <string name="choose_one">Kies er minstens één</string>
+    <string name="contact_saved_no_number">Contact opgeslagen zonder nummer</string>
+    <string name="contact_no_number">Contact zonder nummer</string>
+    <string name="contact_created_use_add">Contact gemaakt: gebruik nu \"Toevoegen uit contacten\"</string>
+    <string name="cant_read_contact">Contact lezen mislukt</string>
+    <string name="already_listed">Staat al in de lijst</string>
+    <string name="choose_apps">Apps kiezen</string>
+    <string name="apps_none">Geen (de knop Apps wordt niet getoond).</string>
+    <string name="apps_dialog">Apps van de persoon</string>
+    <string name="pin_rule">Kies een pincode van 4 of meer cijfers</string>
+    <string name="st_last">Laatst gebruikt: %s</string>
+    <string name="st_idle">Uren zonder gebruik (slaap niet meegeteld): %s</string>
+    <string name="pin_title">Pincode van de familie</string>
+    <string name="pin_wrong">Verkeerde pincode</string>
+    <string name="settings_in">Instellingen over %d…</string>
+    <string name="date_format">EEEE d MMMM</string>
+    <string name="contacts">Contacten</string>
+    <string name="apps">Apps</string>
+    <string name="charging">Opladen: %d%%</string>
+    <string name="battery_low">Batterij bijna leeg (%d%%)\nGraag opladen</string>
+    <string name="battery">Batterij: %d%%</string>
+    <string name="missed">Gemiste oproep van %1$s (%2$s)\nTik om terug te bellen</string>
+    <string name="setup_hint">Houd de klok ingedrukt om de knoppen in te stellen.</string>
+    <string-array name="call_ways">
+        <item>Gewoon bellen</item>
+        <item>WhatsApp video</item>
+        <item>WhatsApp spraak</item>
+        <item>Telegram</item>
+    </string-array>
+    <string name="call_q">%s bellen?</string>
+    <string name="cant_call">Bellen mislukt</string>
+    <string name="no_contacts">Geen contacten.</string>
+    <string name="no_contacts_perm">Toestemming voor contacten ontbreekt.</string>
+    <string name="new_contact">+ Nieuw contact</string>
+    <string name="back">Terug</string>
+    <string name="name">Naam</string>
+    <string name="number">Nummer</string>
+    <string name="write_name_number">Vul de naam en het volledige nummer in</string>
+    <string name="cant_save">Opslaan mislukt</string>
+    <string name="sms_test">Test van Amparo: als u dit ontvangt, werkt de waarschuwing.</string>
+    <plurals name="sms_idle">
+        <item quantity="one">Waarschuwing (Amparo): de telefoon van de persoon is al meer dan %1$d uur niet gebruikt. Bel even.</item>
+        <item quantity="other">Waarschuwing (Amparo): de telefoon van de persoon is al meer dan %1$d uur niet gebruikt. Bel even.</item>
+    </plurals>
+    <plurals name="sms_idle_named">
+        <item quantity="one">Waarschuwing (Amparo): de telefoon van %1$s is al meer dan %2$d uur niet gebruikt. Bel even.</item>
+        <item quantity="other">Waarschuwing (Amparo): de telefoon van %1$s is al meer dan %2$d uur niet gebruikt. Bel even.</item>
+    </plurals>
+    <string name="sms_low">Waarschuwing (Amparo): de batterij van de telefoon van de persoon is bijna leeg (%1$d%%). Herinner hen eraan op te laden.</string>
+    <string name="sms_low_named">Waarschuwing (Amparo): de batterij van de telefoon van %1$s is bijna leeg (%2$d%%). Herinner hen eraan op te laden.</string>
+    <string name="sms_weekly">Amparo: alles werkt op de telefoon. Batterij %1$d%%. Laatst gebruikt: %2$s.</string>
+    <string name="sms_weekly_named">Amparo: alles werkt op de telefoon van %1$s. Batterij %2$d%%. Laatst gebruikt: %3$s.</string>
+    <string name="st_all_ready">Alles klaar ✓</string>
+    <string name="sec_person">De persoon</string>
+    <string name="sec_tiles">Knoppen op het startscherm</string>
+    <string name="sec_auto">Automatisch opnemen</string>
+    <string name="sec_family">Wie de waarschuwingen krijgt</string>
+    <string name="apps_hint">Tot 6 apps naar keuze staan onder de knop \"Apps\" op het startscherm.</string>
+    <string name="step_pin">Kies een pincode om deze instellingen te beschermen</string>
+    <string name="step_perms">Bellen, contacten en sms toestaan</string>
+    <string name="step_battery">Batterijbesparing mag de app niet stoppen (kies \"Onbeperkt\")</string>
+    <string name="step_notif">WhatsApp- en Telegram-oproepen opnemen (zet \"Amparo Launcher\" aan)</string>
+    <string name="step_home">Gebruiken als startscherm van de telefoon</string>
+    <string name="step_dnd">Beltoon weer aanzetten als de telefoon op stil staat</string>
+    <string name="do_it">Doen</string>
+    <string name="more_options">Meer opties</string>
+    <string name="less_options">Minder opties</string>
+    <string name="b_test">Test-sms sturen</string>
+    <plurals name="st_steps_left">
+        <item quantity="one">Nog %d stap</item>
+        <item quantity="other">Nog %d stappen</item>
+    </plurals>
+    <string name="add_person">+ Persoon toevoegen</string>
+    <string name="photo">Foto</string>
+    <string name="about_site">Projectwebsite</string>
+    <string name="privacy_policy">Privacybeleid</string>
+    <string name="terms">Gebruiksvoorwaarden</string>
+</resources>

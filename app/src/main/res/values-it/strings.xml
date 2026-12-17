@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Amparo Launcher</string>
+    <string name="listener_label">Amparo Launcher – chiamate WhatsApp e Telegram</string>
+    <string name="notif_active">Amparo è attivo</string>
+    <string name="list_tiles">Fino a 6 persone, con foto e nome. Toccandone una chiede come chiamare: chiamata normale, WhatsApp o Telegram.</string>
+    <string name="list_auto">Le chiamate di queste persone (normali, WhatsApp e Telegram) ricevono risposta da sole, in vivavoce.</string>
+    <string name="list_family">Fino a 5 persone. Ricevono un SMS se il telefono resta inutilizzato per molte ore o la batteria è scarica.</string>
+    <string name="f_name">Nome della persona (compare nell\'SMS)</string>
+    <string name="f_pin">PIN del familiare per aprire queste impostazioni (obbligatorio, 4 o più cifre)</string>
+    <string name="f_hours">Ore senza uso prima dell\'avviso</string>
+    <string name="f_quiet_start">Inizio delle ore di sonno (0–23)</string>
+    <string name="f_quiet_end">Fine delle ore di sonno (0–23)</string>
+    <string name="f_delay">Secondi prima di rispondere (0–20)</string>
+    <plurals name="sent_n">
+        <item quantity="one">SMS inviato a %d numero</item>
+        <item quantity="many">SMS inviato a %d numeri</item>
+        <item quantity="other">SMS inviato a %d numeri</item>
+    </plurals>
+    <string name="send_failed">Invio non riuscito</string>
+    <string name="add_from_contacts">+ Aggiungi dai contatti</string>
+    <string name="create_contact">+ Crea nuovo contatto</string>
+    <string name="max_n">Massimo %d</string>
+    <string name="cant_open_contacts">Impossibile aprire i contatti</string>
+    <string name="cant_create_contact">Impossibile creare il contatto</string>
+    <string name="nobody">(nessuno)</string>
+    <string name="options">Opzioni</string>
+    <string name="remove">Rimuovi</string>
+    <string name="remove_q">Rimuovere %s?</string>
+    <string name="cancel">Annulla</string>
+    <string name="save">Salva</string>
+    <string name="ok">OK</string>
+    <string name="all_ways">Tutti i modi di chiamare</string>
+    <string name="choose_one">Scegline almeno uno</string>
+    <string name="contact_saved_no_number">Contatto salvato senza numero</string>
+    <string name="contact_no_number">Contatto senza numero</string>
+    <string name="contact_created_use_add">Contatto creato: ora usa \"Aggiungi dai contatti\"</string>
+    <string name="cant_read_contact">Impossibile leggere il contatto</string>
+    <string name="already_listed">È già nell\'elenco</string>
+    <string name="choose_apps">Scegli le app</string>
+    <string name="apps_none">Nessuna (il pulsante App non compare).</string>
+    <string name="apps_dialog">App della persona</string>
+    <string name="pin_rule">Scegli un PIN di 4 o più cifre</string>
+    <string name="st_last">Ultimo utilizzo: %s</string>
+    <string name="st_idle">Ore senza uso (escluso il sonno): %s</string>
+    <string name="pin_title">PIN del familiare</string>
+    <string name="pin_wrong">PIN errato</string>
+    <string name="settings_in">Impostazioni tra %d…</string>
+    <string name="date_format">EEEE d MMMM</string>
+    <string name="contacts">Contatti</string>
+    <string name="apps">App</string>
+    <string name="charging">In carica: %d%%</string>
+    <string name="battery_low">Batteria scarica (%d%%)\nMetti in carica</string>
+    <string name="battery">Batteria: %d%%</string>
+    <string name="missed">Chiamata persa da %1$s (%2$s)\nTocca per richiamare</string>
+    <string name="setup_hint">Tieni premuta l\'ora per configurare i pulsanti.</string>
+    <string-array name="call_ways">
+        <item>Chiamata normale</item>
+        <item>WhatsApp video</item>
+        <item>WhatsApp voce</item>
+        <item>Telegram</item>
+    </string-array>
+    <string name="call_q">Chiamare %s?</string>
+    <string name="cant_call">Impossibile chiamare</string>
+    <string name="no_contacts">Nessun contatto.</string>
+    <string name="no_contacts_perm">Manca il permesso per i contatti.</string>
+    <string name="new_contact">+ Nuovo contatto</string>
+    <string name="back">Indietro</string>
+    <string name="name">Nome</string>
+    <string name="number">Numero</string>
+    <string name="write_name_number">Scrivi il nome e il numero completo</string>
+    <string name="cant_save">Impossibile salvare</string>
+    <string name="sms_test">Prova di Amparo: se hai ricevuto questo messaggio, l\'avviso funziona.</string>
+    <plurals name="sms_idle">
+        <item quantity="one">Avviso (Amparo): il telefono della persona non viene usato da più di %1$d ora. Conviene chiamare.</item>
+        <item quantity="many">Avviso (Amparo): il telefono della persona non viene usato da più di %1$d ore. Conviene chiamare.</item>
+        <item quantity="other">Avviso (Amparo): il telefono della persona non viene usato da più di %1$d ore. Conviene chiamare.</item>
+    </plurals>
+    <plurals name="sms_idle_named">
+        <item quantity="one">Avviso (Amparo): il telefono di %1$s non viene usato da più di %2$d ora. Conviene chiamare.</item>
+        <item quantity="many">Avviso (Amparo): il telefono di %1$s non viene usato da più di %2$d ore. Conviene chiamare.</item>
+        <item quantity="other">Avviso (Amparo): il telefono di %1$s non viene usato da più di %2$d ore. Conviene chiamare.</item>
+    </plurals>
+    <string name="sms_low">Avviso (Amparo): la batteria del telefono della persona è scarica (%1$d%%). Ricordale di metterlo in carica.</string>
+    <string name="sms_low_named">Avviso (Amparo): la batteria del telefono di %1$s è scarica (%2$d%%). Ricordale di metterlo in carica.</string>
+    <string name="sms_weekly">Amparo: tutto funziona sul telefono. Batteria %1$d%%. Ultimo utilizzo: %2$s.</string>
+    <string name="sms_weekly_named">Amparo: tutto funziona sul telefono di %1$s. Batteria %2$d%%. Ultimo utilizzo: %3$s.</string>
+    <string name="st_all_ready">Tutto pronto ✓</string>
+    <string name="sec_person">La persona</string>
+    <string name="sec_tiles">Pulsanti della schermata iniziale</string>
+    <string name="sec_auto">Risposta automatica</string>
+    <string name="sec_family">Chi riceve gli avvisi</string>
+    <string name="apps_hint">Fino a 6 app a tua scelta compaiono nel pulsante \"App\" della schermata iniziale.</string>
+    <string name="step_pin">Scegli un PIN per proteggere queste impostazioni</string>
+    <string name="step_perms">Consenti chiamate, contatti e SMS</string>
+    <string name="step_battery">Evita che il risparmio batteria chiuda l\'app (scegli \"Senza restrizioni\")</string>
+    <string name="step_notif">Rispondere alle chiamate WhatsApp e Telegram (attiva \"Amparo Launcher\")</string>
+    <string name="step_home">Usa come schermata iniziale del telefono</string>
+    <string name="step_dnd">Riattivare la suoneria se il telefono è in silenzioso</string>
+    <string name="do_it">Fai</string>
+    <string name="more_options">Altre opzioni</string>
+    <string name="less_options">Meno opzioni</string>
+    <string name="b_test">Invia SMS di prova</string>
+    <plurals name="st_steps_left">
+        <item quantity="one">Manca %d passo</item>
+        <item quantity="many">Mancano %d passi</item>
+        <item quantity="other">Mancano %d passi</item>
+    </plurals>
+    <string name="add_person">+ Aggiungi persona</string>
+    <string name="photo">Foto</string>
+    <string name="about_site">Sito web del progetto</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
+    <string name="terms">Condizioni d\'uso</string>
+</resources>

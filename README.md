@@ -15,6 +15,16 @@ No internet, no ads, no tracking, no accounts. Nothing leaves the phone except t
 
 Full setup guide: [docs/GUIDE.md](docs/GUIDE.md).
 
+## Install
+
+The app is not on Google Play: Play only allows SMS and call log access for default phone/SMS apps, and those are what make the warnings and auto-answer work.
+
+1. Download the latest `.apk` from [Releases](https://github.com/scafer/amparo-launcher/releases) on the phone and open it. Allow "Install unknown apps" for the browser when Android asks.
+2. **Android 13 and later:** before turning on notification access (needed to answer WhatsApp/Telegram), go to Settings > Apps > Amparo Launcher > ⋮ (top right) > **Allow restricted settings**. Without this, Android greys out the switch for apps installed from a file.
+3. Open Amparo and follow the setup checklist.
+
+Updates are not automatic: install the new `.apk` over the old one (settings are kept), or use [Obtainium](https://github.com/ImranR98/Obtainium) with this repository's URL to be notified.
+
 ## Build
 
 Android Studio (File > Open, Run), or with JDK 17–21:
@@ -24,7 +34,7 @@ JAVA_HOME=/path/to/jdk-21 ANDROID_HOME=~/Android/Sdk ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-No dependencies besides the Android framework. Publishing to Google Play: [PLAY.md](PLAY.md).
+No dependencies besides the Android framework. Why it is not on Google Play: [PLAY.md](PLAY.md).
 
 ## Limits
 
@@ -35,3 +45,7 @@ No dependencies besides the Android framework. Publishing to Google Play: [PLAY.
 ## Support
 
 Website, donations and suggestions: https://scafer.github.io/amparo/
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -1,12 +1,12 @@
 # Store listing (Google Play)
 
-Default language: English (en-GB). Add each translation in Play Console > Main store listing > Manage translations.
+Default language: Portuguese (pt-PT). Add the other languages, English (en-GB) included, in Play Console > Main store listing > Manage translations.
 
 - **App name:** Amparo Launcher (same in every language)
 - **App icon:** `icon-512.png`
-- **Feature graphic:** `feature-graphic-en.png` (Portuguese listing: `feature-graphic-pt.png`)
-- **Phone screenshots:** `screenshots/en/` (Portuguese listing: `screenshots/pt/`); other languages use the English ones
-- **Category:** Tools (alternative: Communication)
+- **Feature graphic:** `feature-graphic-pt.png` (English and other translations: `feature-graphic-en.png`)
+- **Phone screenshots:** `screenshots/pt/` (English and other translations: `screenshots/en/`)
+- **Category:** Communication (alternative: Personalisation)
 - **Contact email:** sandroacferreira@gmail.com
 - **Website:** https://scafer.github.io/amparo/
 - **Privacy policy:** https://scafer.github.io/amparo/privacy.html

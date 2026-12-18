@@ -5,7 +5,7 @@ Suggested answers for each "App content" section. Check every answer before subm
 ## Create the app
 
 - **App name:** Amparo Launcher
-- **Default language:** English (United Kingdom) – en-GB
+- **Default language:** Portuguese (Portugal) – pt-PT
 - **App or game:** App
 - **Free or paid:** Free
 - Accept the Developer Program Policies and the US export laws.

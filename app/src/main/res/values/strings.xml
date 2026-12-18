@@ -112,4 +112,8 @@
     <string name="terms">Terms of use</string>
     <string name="privacy_url" translatable="false">https://scafer.github.io/amparo/privacy.html</string>
     <string name="terms_url" translatable="false">https://scafer.github.io/amparo/terms.html</string>
+    <string name="disclosure_title">Before you allow</string>
+    <string name="disclosure_text">Amparo Launcher uses these permissions only on this phone:\n\n• Call log and phone: to answer automatically only the people you chose, and to show the last missed call.\n• SMS: to send warnings only to the family members you chose (phone unused for hours, low battery, weekly check). The app never reads SMS.\n• Contacts: to show names and photos and to choose people.\n\nNothing is sent to the developer or to anyone else.</string>
+    <string name="disclosure_ok">Continue</string>
+    <string name="disclosure_later">Not now</string>
 </resources>

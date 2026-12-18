@@ -107,4 +107,8 @@
     <string name="about_site">Projektwebsite</string>
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="terms">Nutzungsbedingungen</string>
+    <string name="disclosure_title">Bevor Sie erlauben</string>
+    <string name="disclosure_text">Amparo Launcher nutzt diese Berechtigungen nur auf diesem Telefon:\n\n• Anrufliste und Telefon: um nur Anrufe der ausgewählten Personen automatisch anzunehmen und den letzten verpassten Anruf anzuzeigen.\n• SMS: um Warnungen nur an die ausgewählten Angehörigen zu senden (Telefon stundenlang unbenutzt, Akku schwach, wöchentliche Prüfung). Die App liest niemals SMS.\n• Kontakte: um Namen und Fotos anzuzeigen und Personen auszuwählen.\n\nNichts wird an den Entwickler oder an andere gesendet.</string>
+    <string name="disclosure_ok">Weiter</string>
+    <string name="disclosure_later">Nicht jetzt</string>
 </resources>

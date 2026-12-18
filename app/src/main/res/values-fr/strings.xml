@@ -111,4 +111,8 @@
     <string name="about_site">Site web du projet</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="terms">Conditions d\'utilisation</string>
+    <string name="disclosure_title">Avant d\'autoriser</string>
+    <string name="disclosure_text">Amparo Launcher utilise ces autorisations uniquement sur ce téléphone :\n\n• Journal d\'appels et téléphone : pour répondre automatiquement uniquement aux personnes choisies et afficher le dernier appel manqué.\n• SMS : pour envoyer des alertes uniquement aux proches choisis (téléphone inutilisé pendant des heures, batterie faible, vérification hebdomadaire). L\'app ne lit jamais les SMS.\n• Contacts : pour afficher les noms et les photos et choisir des personnes.\n\nRien n\'est envoyé au développeur ni à personne d\'autre.</string>
+    <string name="disclosure_ok">Continuer</string>
+    <string name="disclosure_later">Pas maintenant</string>
 </resources>

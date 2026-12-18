@@ -631,8 +631,14 @@ public class MainActivity extends Activity {
                 .apply();
     }
 
+    /** Play "prominent disclosure": explain what is used and why before the system prompts. */
     private void askPermissions() {
-        requestPermissions(neededPermissions(), 1);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.disclosure_title)
+                .setMessage(R.string.disclosure_text)
+                .setPositiveButton(R.string.disclosure_ok, (d, w) -> requestPermissions(neededPermissions(), 1))
+                .setNegativeButton(R.string.disclosure_later, null)
+                .show();
     }
 
     private String[] neededPermissions() {

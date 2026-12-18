@@ -107,4 +107,8 @@
     <string name="about_site">Projectwebsite</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="terms">Gebruiksvoorwaarden</string>
+    <string name="disclosure_title">Voordat u toestemming geeft</string>
+    <string name="disclosure_text">Amparo Launcher gebruikt deze machtigingen alleen op deze telefoon:\n\n• Gesprekslijst en telefoon: om alleen de gekozen personen automatisch te beantwoorden en de laatste gemiste oproep te tonen.\n• Sms: om waarschuwingen alleen naar de gekozen familieleden te sturen (telefoon urenlang niet gebruikt, batterij bijna leeg, wekelijkse controle). De app leest nooit sms\'jes.\n• Contacten: om namen en foto\'s te tonen en personen te kiezen.\n\nEr wordt niets naar de ontwikkelaar of iemand anders gestuurd.</string>
+    <string name="disclosure_ok">Doorgaan</string>
+    <string name="disclosure_later">Niet nu</string>
 </resources>

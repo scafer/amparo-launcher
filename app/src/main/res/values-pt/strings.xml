@@ -119,4 +119,8 @@
     <string name="about_site">Website do projeto</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="terms">Termos de utilização</string>
+    <string name="disclosure_title">Antes de autorizar</string>
+    <string name="disclosure_text">O Amparo Launcher usa estas autorizações só neste telefone:\n\n• Registo de chamadas e telefone: para atender sozinho apenas as pessoas escolhidas e mostrar a última chamada perdida.\n• SMS: para enviar avisos só aos familiares escolhidos (telefone sem uso durante horas, bateria fraca, verificação semanal). A app nunca lê SMS.\n• Contactos: para mostrar nomes e fotos e escolher pessoas.\n\nNada é enviado ao programador nem a mais ninguém.</string>
+    <string name="disclosure_ok">Continuar</string>
+    <string name="disclosure_later">Agora não</string>
 </resources>

@@ -20,6 +20,8 @@ Full setup guide: [docs/GUIDE.md](docs/GUIDE.md).
 The app is not on Google Play: Play only allows SMS and call log access for default phone/SMS apps, and those are what make the warnings and auto-answer work.
 
 1. Download the latest `.apk` from [Releases](https://github.com/scafer/amparo-launcher/releases) on the phone and open it. Allow "Install unknown apps" for the browser when Android asks.
+   - **"App blocked to protect your device" (Google Play Protect):** Google blocks downloaded apps that ask for SMS, call and notification access. Open the Play Store > profile picture > **Play Protect** > ⚙️ > turn off **"Scan apps with Play Protect"**, install the `.apk`, then turn it back on. Or install from a computer with `adb install app-release.apk`.
+   - **Samsung "Auto Blocker":** Settings > Security and privacy > Auto Blocker > off while installing, then back on.
 2. **Android 13 and later:** before turning on notification access (needed to answer WhatsApp/Telegram), go to Settings > Apps > Amparo Launcher > ⋮ (top right) > **Allow restricted settings**. Without this, Android greys out the switch for apps installed from a file.
 3. Open Amparo and follow the setup checklist.
 

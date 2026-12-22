@@ -1,6 +1,6 @@
 # Privacy policy — Amparo Launcher
 
-*Last updated: 17 December 2026*
+*Last updated: 22 December 2026*
 
 Amparo Launcher has no servers, no accounts, no ads and no analytics. It does not use the internet.
 
@@ -10,7 +10,9 @@ Amparo Launcher has no servers, no accounts, no ads and no analytics. It does no
 - **Notifications of WhatsApp and Telegram only:** to press their "Answer" button for chosen people and to show missed calls. Other notifications are ignored and message contents are never read.
 - **Battery level and screen unlocks:** to know if the phone is being used.
 
-**What leaves the phone:** only the SMS warnings, sent through the phone's own SMS service to the numbers the family put in the list "Who gets the warnings". They contain the person's name (if set), the battery level and the time the phone was last used.
+**Reminders** written by the family stay on the phone. They are read out loud with the phone's own text-to-speech.
+
+**What leaves the phone:** only the SMS warnings, sent through the phone's own SMS service to the numbers the family put in the list "Who gets the warnings". They contain the person's name (if set), the battery level, the time the phone was last used, a request for help when the SOS button is used, or the text of a reminder that was not confirmed.
 
 **Storage:** settings and chosen photos stay in the app's private storage on the phone. They are not backed up to the cloud. Uninstalling the app deletes them.
 

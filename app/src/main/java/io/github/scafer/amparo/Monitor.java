@@ -48,6 +48,7 @@ final class Monitor {
     }
 
     static void check(Context c) {
+        Reminders.escalate(c);
         long now = System.currentTimeMillis();
         long last = Prefs.lastActivity(c);
         int limit = Math.max(1, Prefs.getInt(c, "hours", 12));

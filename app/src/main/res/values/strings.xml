@@ -113,7 +113,61 @@
     <string name="privacy_url" translatable="false">https://scafer.github.io/amparo/privacy.html</string>
     <string name="terms_url" translatable="false">https://scafer.github.io/amparo/terms.html</string>
     <string name="disclosure_title">Before you allow</string>
-    <string name="disclosure_text">Amparo Launcher uses these permissions only on this phone:\n\n• Call log and phone: to answer automatically only the people you chose, and to show the last missed call.\n• SMS: to send warnings only to the family members you chose (phone unused for hours, low battery, weekly check). The app never reads SMS.\n• Contacts: to show names and photos and to choose people.\n\nNothing is sent to the developer or to anyone else.</string>
+    <string name="disclosure_text">Amparo Launcher uses these permissions only on this phone:\n\n• Call log and phone: to answer automatically only the people you chose, and to show the last missed call.\n• SMS: to send warnings only to the family members you chose (phone unused for hours, low battery, weekly check, SOS button, reminder not confirmed). The app never reads SMS.\n• Contacts: to show names and photos and to choose people.\n\nNothing is sent to the developer or to anyone else.</string>
     <string name="disclosure_ok">Continue</string>
     <string name="disclosure_later">Not now</string>
+    <string name="say_time_hint">hear the time</string>
+    <string name="say_time">It is %1$s. %2$s.</string>
+    <string name="sos">SOS – Ask for help</string>
+    <string name="sos_q">Ask the family for help?</string>
+    <string name="sos_yes">Yes, ask for help</string>
+    <string name="sms_sos">SOS (Amparo): help was requested from this phone. Please call now.</string>
+    <string name="sms_sos_named">SOS (Amparo): %1$s asked for help. Please call now.</string>
+    <string name="sos_sent">Help requested. Calling the family…</string>
+    <string name="reminder_card">%1$s (%2$s)\nTap when done</string>
+    <string name="reminders">Reminders</string>
+    <string name="reminder">Reminder</string>
+    <string name="reminder_done">Done ✓</string>
+    <string name="sms_reminder">Amparo: the reminder \"%1$s\" (%2$s) was not confirmed within an hour.</string>
+    <string name="sms_reminder_named">Amparo: %1$s did not confirm the reminder \"%2$s\" (%3$s) within an hour.</string>
+    <string name="sec_sos">SOS button</string>
+    <string name="sos_hint">A red button on the home screen. After confirming, it sends an SMS to everyone in \"Who gets the warnings\" and calls the first one on speaker.</string>
+    <string name="sos_show">Show the SOS button</string>
+    <string name="reminders_hint">At the chosen time, every day or only on the chosen days: full screen, sound and read out loud. If \"Done\" is not tapped within an hour, the family gets an SMS.</string>
+    <string name="reminders_on">Use reminders</string>
+    <string name="add_reminder">+ Add reminder</string>
+    <string name="nobody_reminders">(no reminders)</string>
+    <string name="reminder_example">e.g. Blood pressure pill</string>
+    <string name="reminder_at">Reminder at %s</string>
+    <string name="reminder_empty">Write what to remind</string>
+    <string name="sec_look">Appearance</string>
+    <string name="look_hint">Colours and text size of the person\'s screens.</string>
+    <string name="theme">Colours</string>
+    <string name="text_size">Text size</string>
+    <string-array name="themes">
+        <item>Light</item>
+        <item>Dark</item>
+        <item>High contrast (black and yellow)</item>
+        <item>Warm</item>
+    </string-array>
+    <string-array name="text_sizes">
+        <item>Normal</item>
+        <item>Large</item>
+        <item>Extra large</item>
+    </string-array>
+    <string name="step_fullscreen">Show reminders full screen, also when the phone is locked</string>
+    <string name="reminder_later">Later</string>
+    <string name="torch_on">Turn on the flashlight</string>
+    <string name="torch_off">Turn off the flashlight</string>
+    <string name="torch_show">Flashlight button in \"Apps\"</string>
+    <string name="sos_needs_family">The SOS button only appears once someone is in \"Who gets the warnings\".</string>
+    <string name="sec_phone">Phone</string>
+    <string name="phone_hint">To go back to the phone\'s original home screen, choose it under \"Change home screen\". Amparo stays installed and can be chosen again.</string>
+    <string name="change_home">Change home screen</string>
+    <string name="phone_settings">Open phone settings</string>
+    <string name="cant_open">Could not open</string>
+    <string name="back_home">← Back to the home screen</string>
+    <string name="reminder_days">On which days?</string>
+    <string name="reminder_no_days">Choose at least one day</string>
+    <string name="every_day">Every day</string>
 </resources>

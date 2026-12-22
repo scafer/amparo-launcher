@@ -108,7 +108,61 @@
     <string name="privacy_policy">Privacybeleid</string>
     <string name="terms">Gebruiksvoorwaarden</string>
     <string name="disclosure_title">Voordat u toestemming geeft</string>
-    <string name="disclosure_text">Amparo Launcher gebruikt deze machtigingen alleen op deze telefoon:\n\n• Gesprekslijst en telefoon: om alleen de gekozen personen automatisch te beantwoorden en de laatste gemiste oproep te tonen.\n• Sms: om waarschuwingen alleen naar de gekozen familieleden te sturen (telefoon urenlang niet gebruikt, batterij bijna leeg, wekelijkse controle). De app leest nooit sms\'jes.\n• Contacten: om namen en foto\'s te tonen en personen te kiezen.\n\nEr wordt niets naar de ontwikkelaar of iemand anders gestuurd.</string>
+    <string name="disclosure_text">Amparo Launcher gebruikt deze machtigingen alleen op deze telefoon:\n\n• Gesprekslijst en telefoon: om alleen de gekozen personen automatisch te beantwoorden en de laatste gemiste oproep te tonen.\n• Sms: om waarschuwingen alleen naar de gekozen familieleden te sturen (telefoon urenlang niet gebruikt, batterij bijna leeg, wekelijkse controle, SOS-knop, niet bevestigde herinnering). De app leest nooit sms\'jes.\n• Contacten: om namen en foto\'s te tonen en personen te kiezen.\n\nEr wordt niets naar de ontwikkelaar of iemand anders gestuurd.</string>
     <string name="disclosure_ok">Doorgaan</string>
     <string name="disclosure_later">Niet nu</string>
+    <string name="say_time_hint">de tijd horen</string>
+    <string name="say_time">Het is %1$s. %2$s.</string>
+    <string name="sos">SOS – Hulp vragen</string>
+    <string name="sos_q">De familie om hulp vragen?</string>
+    <string name="sos_yes">Ja, hulp vragen</string>
+    <string name="sms_sos">SOS (Amparo): er is hulp gevraagd vanaf deze telefoon. Bel nu, alstublieft.</string>
+    <string name="sms_sos_named">SOS (Amparo): %1$s heeft om hulp gevraagd. Bel nu, alstublieft.</string>
+    <string name="sos_sent">Hulp gevraagd. De familie wordt gebeld…</string>
+    <string name="reminder_card">%1$s (%2$s)\nTik als het gedaan is</string>
+    <string name="reminders">Herinneringen</string>
+    <string name="reminder">Herinnering</string>
+    <string name="reminder_done">Gedaan ✓</string>
+    <string name="sms_reminder">Amparo: de herinnering \"%1$s\" (%2$s) is binnen een uur niet bevestigd.</string>
+    <string name="sms_reminder_named">Amparo: %1$s heeft de herinnering \"%2$s\" (%3$s) binnen een uur niet bevestigd.</string>
+    <string name="sec_sos">SOS-knop</string>
+    <string name="sos_hint">Een rode knop op het startscherm. Na bevestiging gaat er een sms naar iedereen bij \"Wie krijgt de waarschuwingen\" en wordt de eerste gebeld, op de luidspreker.</string>
+    <string name="sos_show">SOS-knop tonen</string>
+    <string name="reminders_hint">Op het gekozen tijdstip, elke dag of alleen op de gekozen dagen: volledig scherm, geluid en voorlezen. Als er binnen een uur niet op \"Gedaan\" wordt getikt, krijgt de familie een sms.</string>
+    <string name="reminders_on">Herinneringen gebruiken</string>
+    <string name="add_reminder">+ Herinnering toevoegen</string>
+    <string name="nobody_reminders">(geen herinneringen)</string>
+    <string name="reminder_example">bijv. Bloeddrukpil</string>
+    <string name="reminder_at">Herinnering om %s</string>
+    <string name="reminder_empty">Schrijf waaraan herinnerd moet worden</string>
+    <string name="sec_look">Uiterlijk</string>
+    <string name="look_hint">Kleuren en tekstgrootte van de schermen van de persoon.</string>
+    <string name="theme">Kleuren</string>
+    <string name="text_size">Tekstgrootte</string>
+    <string-array name="themes">
+        <item>Licht</item>
+        <item>Donker</item>
+        <item>Hoog contrast (zwart en geel)</item>
+        <item>Warm</item>
+    </string-array>
+    <string-array name="text_sizes">
+        <item>Normaal</item>
+        <item>Groot</item>
+        <item>Extra groot</item>
+    </string-array>
+    <string name="step_fullscreen">Herinneringen op volledig scherm tonen, ook als de telefoon vergrendeld is</string>
+    <string name="reminder_later">Later</string>
+    <string name="torch_on">Zaklamp aan</string>
+    <string name="torch_off">Zaklamp uit</string>
+    <string name="torch_show">Zaklampknop bij \"Apps\"</string>
+    <string name="sos_needs_family">De SOS-knop verschijnt pas als er iemand bij \"Wie de waarschuwingen krijgt\" staat.</string>
+    <string name="sec_phone">Telefoon</string>
+    <string name="phone_hint">Om terug te gaan naar het oorspronkelijke startscherm van de telefoon, kies het bij \"Startscherm wijzigen\". Amparo blijft geïnstalleerd en kan opnieuw worden gekozen.</string>
+    <string name="change_home">Startscherm wijzigen</string>
+    <string name="phone_settings">Telefooninstellingen openen</string>
+    <string name="cant_open">Kan niet openen</string>
+    <string name="back_home">← Terug naar het startscherm</string>
+    <string name="reminder_days">Op welke dagen?</string>
+    <string name="reminder_no_days">Kies minstens één dag</string>
+    <string name="every_day">Elke dag</string>
 </resources>

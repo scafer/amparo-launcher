@@ -35,21 +35,24 @@ public class ContactsActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         int px = (int) (12 * getResources().getDisplayMetrics().density);
+        final Theme th = Theme.of(this);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFFF5F5F5);
+        root.setBackgroundColor(th.bg);
         root.setPadding(px, px, px, px);
 
         load();
 
         ListView list = new ListView(this);
+        list.setDivider(new android.graphics.drawable.ColorDrawable(th.stroke));
+        list.setDividerHeight(Math.max(2, px / 6));
         list.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, names) {
             @Override
             public View getView(int pos, View v, ViewGroup parent) {
                 TextView t = (TextView) super.getView(pos, v, parent);
-                t.setTextSize(30);
-                t.setTextColor(0xFF212121);
+                t.setTextSize(th.sp(30));
+                t.setTextColor(th.text);
                 t.setPadding(px, px * 2, px, px * 2);
                 return t;
             }
@@ -62,8 +65,8 @@ public class ContactsActivity extends Activity {
         });
         TextView empty = new TextView(this);
         empty.setText(granted() ? R.string.no_contacts : R.string.no_contacts_perm);
-        empty.setTextSize(26);
-        empty.setTextColor(0xFF212121);
+        empty.setTextSize(th.sp(26));
+        empty.setTextColor(th.text);
         empty.setGravity(Gravity.CENTER);
         root.addView(empty, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, names.isEmpty() ? 1f : 0f));
@@ -71,21 +74,21 @@ public class ContactsActivity extends Activity {
         root.addView(list, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, names.isEmpty() ? 0f : 1f));
 
-        TextView add = LauncherActivity.bigButton(this, getString(R.string.new_contact), 0xFF2E7D32);
+        TextView add = LauncherActivity.bigButton(this, getString(R.string.new_contact), th.ok);
         add.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { newContact(); }
         });
         LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, px * 7);
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.round(px * 7 * th.scale));
         alp.setMargins(0, px, 0, 0);
         root.addView(add, alp);
 
-        TextView back = LauncherActivity.bigButton(this, getString(R.string.back), 0xFF37474F);
+        TextView back = LauncherActivity.bigButton(this, getString(R.string.back), th.neutral);
         back.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { finish(); }
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, px * 7);
+                LinearLayout.LayoutParams.MATCH_PARENT, Math.round(px * 7 * th.scale));
         lp.setMargins(0, px, 0, 0);
         root.addView(back, lp);
 
@@ -110,16 +113,14 @@ public class ContactsActivity extends Activity {
     private void newContact() {
         final android.app.Dialog d = new android.app.Dialog(this);
         int px = (int) (16 * getResources().getDisplayMetrics().density);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackgroundColor(0xFFFFFFFF);
-        box.setPadding(px, px * 2, px, px);
+        Theme th = Theme.of(this);
+        LinearLayout box = LauncherActivity.dialogBox(this, getString(R.string.new_contact));
 
         final EditText name = bigField(box, R.string.name, InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS);
         final EditText number = bigField(box, R.string.number, InputType.TYPE_CLASS_PHONE);
 
-        TextView save = LauncherActivity.bigButton(this, getString(R.string.save), 0xFF2E7D32);
-        TextView cancel = LauncherActivity.bigButton(this, getString(R.string.cancel), 0xFF616161);
+        TextView save = LauncherActivity.bigButton(this, getString(R.string.save), th.ok);
+        TextView cancel = LauncherActivity.bigButton(this, getString(R.string.cancel), th.neutral);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, px * 5);
         lp.setMargins(0, px / 2, 0, px / 2);
@@ -144,22 +145,21 @@ public class ContactsActivity extends Activity {
         cancel.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { d.dismiss(); }
         });
-        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-        d.setContentView(box);
-        d.show();
-        d.getWindow().setLayout(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        LauncherActivity.showDialog(d, box);
     }
 
     private EditText bigField(LinearLayout box, int label, int type) {
         TextView t = new TextView(this);
         t.setText(label);
-        t.setTextSize(24);
-        t.setTextColor(0xFF212121);
+        Theme th = Theme.of(this);
+        t.setTextSize(th.sp(24));
+        t.setTextColor(th.text);
         box.addView(t);
         EditText e = new EditText(this);
         e.setInputType(type);
-        e.setTextSize(28);
-        e.setTextColor(0xFF212121);
+        e.setTextSize(th.sp(28));
+        e.setTextColor(th.text);
+        e.setBackgroundTintList(android.content.res.ColorStateList.valueOf(th.sub));
         box.addView(e);
         return e;
     }

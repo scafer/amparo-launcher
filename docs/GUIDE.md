@@ -3,7 +3,7 @@
 A simpler phone for people who need less complication: older people, people with low vision or little practice with smartphones (tested on a Samsung Galaxy A18). Everything runs on the phone:
 
 1. **Simple home screen** (replaces Samsung's), in light mode, without the status bar: large time and date, battery, up to 6 big buttons with photo and name, and the **Contacts** button.
-2. **Calls with confirmation:** tapping a name asks "Call X?" and shows big buttons (phone call, WhatsApp video, WhatsApp voice, Telegram), chosen per contact. Nothing calls with a single tap.
+2. **Calls with confirmation:** tapping a name asks "Call X?" (with the person's photo, if there is one) and shows big buttons (phone call, WhatsApp video, WhatsApp voice, Telegram), chosen per contact. Nothing calls with a single tap.
 3. **Answers on its own** ordinary, WhatsApp and Telegram calls from the chosen people after 10 s (configurable, 0–20), and switches to the speaker.
 4. **Contacts:** a list of every contact on the phone and a **+ New contact** button (name and number only).
    **Apps:** a button with up to 6 apps chosen by the family member (e.g. Camera, Gallery, WhatsApp). With no apps chosen, the button is hidden. The home button always returns to the home screen.
@@ -12,7 +12,12 @@ A simpler phone for people who need less complication: older people, people with
    - if the phone is not used for X hours (12 by default), not counting sleep hours;
    - when the battery runs low (once per discharge);
    - every Sunday (12:00–20:00): "all working", with the battery level and the last use. If it stops arriving, something has stopped.
-7. **Ringer volume:** if it is turned down, set to silent/vibrate or to Do not disturb, it goes back to full after 30–45 min (not at night, during sleep hours).
+7. **SOS button** (on by default, can be turned off): red, at the bottom of the home screen. It asks "Ask the family for help?"; the big red button sends an SMS to everyone in "Who gets the warnings" and calls the first one on speaker. Hidden while that list is empty.
+8. **Reminders** (on by default, can be turned off; none until the family adds them): at the chosen time (every day, or only on the weekdays ticked when adding it) the phone shows the reminder full screen (also when locked), plays a sound and reads it out loud every 30 s for up to 10 minutes. **Done** confirms; **Later** leaves an orange card on the home screen. Not confirmed within an hour: one SMS to the family.
+9. **Appearance:** colours (light, dark, high contrast black and yellow, warm) and text size (normal, large, extra large) for the person's screens.
+10. **Talking clock:** a short tap on the time or date says them out loud.
+11. **Flashlight** (off by default): a big button in "Apps". It goes off when leaving that screen, and the screen stays on while it is lit.
+12. **Ringer volume:** if it is turned down, set to silent/vibrate or to Do not disturb, it goes back to full after 30–45 min (not at night, during sleep hours).
 
 **Languages:** English, Portuguese, Spanish, French, German, Italian, Dutch and Polish. The app follows the phone language (or the one chosen for the app in Android settings); any other language falls back to English. The texts are in `app/src/main/res/values*/strings.xml`.
 
@@ -39,9 +44,13 @@ The debug build is signed with `~/.android/debug.keystore`. Keep a copy of that 
    - **Answer automatically** (up to 20);
    - **Who gets the warnings** (up to 5), then **Send a test SMS**. **With nobody here, no warning is ever sent.**
 
+   Under **SOS button** and **Reminders**, the switches turn each feature on or off; **+ Add reminder** asks for the time and then the text. Under **Appearance**, choose the colours and the text size.
+
    Under **Apps**, "Choose apps" selects the apps for the Apps button (up to 6). Hours unused, sleep hours and seconds before answering are under **More options**. Everything saves on its own.
 5. Samsung settings: Battery > Background usage limits > "Never sleeping apps" (add Amparo Launcher); Display > Screen timeout 2 min; font size at maximum; remove aeroplane mode, Wi-Fi and mobile data from the quick settings.
 6. Save contacts with the country code (e.g. +351): that way the photo shows and WhatsApp opens the call directly.
+
+Under **Phone**, **Change home screen** goes back to the phone's original home screen (Amparo stays installed and can be chosen again) and **Open phone settings** opens Android's settings. Both are behind the PIN.
 
 To get back to the settings: **hold the clock for 5 seconds** on the home screen (it asks for the PIN). Back does nothing on the home screen. The screen does not rotate.
 
@@ -55,6 +64,8 @@ To get back to the settings: **hold the clock for 5 seconds** on the home screen
 - [ ] Every home screen button: every way to call
 - [ ] Holding the clock asks for the PIN; so does the app icon
 - [ ] Real warning: set "Hours unused" to 1, leave the phone idle, confirm the SMS, then set it back to 12
+- [ ] SOS: the family gets the SMS and the first one is called
+- [ ] A reminder 2 minutes ahead, with the screen off: it turns the screen on, rings and speaks; "Done" removes it
 - [ ] Restart the phone and repeat the tests
 - [ ] Repeat after Android or WhatsApp updates
 

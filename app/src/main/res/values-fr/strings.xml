@@ -112,7 +112,61 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="terms">Conditions d\'utilisation</string>
     <string name="disclosure_title">Avant d\'autoriser</string>
-    <string name="disclosure_text">Amparo Launcher utilise ces autorisations uniquement sur ce téléphone :\n\n• Journal d\'appels et téléphone : pour répondre automatiquement uniquement aux personnes choisies et afficher le dernier appel manqué.\n• SMS : pour envoyer des alertes uniquement aux proches choisis (téléphone inutilisé pendant des heures, batterie faible, vérification hebdomadaire). L\'app ne lit jamais les SMS.\n• Contacts : pour afficher les noms et les photos et choisir des personnes.\n\nRien n\'est envoyé au développeur ni à personne d\'autre.</string>
+    <string name="disclosure_text">Amparo Launcher utilise ces autorisations uniquement sur ce téléphone :\n\n• Journal d\'appels et téléphone : pour répondre automatiquement uniquement aux personnes choisies et afficher le dernier appel manqué.\n• SMS : pour envoyer des alertes uniquement aux proches choisis (téléphone inutilisé pendant des heures, batterie faible, vérification hebdomadaire, bouton SOS, rappel non confirmé). L\'app ne lit jamais les SMS.\n• Contacts : pour afficher les noms et les photos et choisir des personnes.\n\nRien n\'est envoyé au développeur ni à personne d\'autre.</string>
     <string name="disclosure_ok">Continuer</string>
     <string name="disclosure_later">Pas maintenant</string>
+    <string name="say_time_hint">entendre l\'heure</string>
+    <string name="say_time">Il est %1$s. %2$s.</string>
+    <string name="sos">SOS – Demander de l\'aide</string>
+    <string name="sos_q">Demander de l\'aide à la famille ?</string>
+    <string name="sos_yes">Oui, demander de l\'aide</string>
+    <string name="sms_sos">SOS (Amparo) : de l\'aide a été demandée depuis ce téléphone. Appelez tout de suite.</string>
+    <string name="sms_sos_named">SOS (Amparo) : %1$s a demandé de l\'aide. Appelez tout de suite.</string>
+    <string name="sos_sent">Aide demandée. Appel de la famille…</string>
+    <string name="reminder_card">%1$s (%2$s)\nTouchez quand c\'est fait</string>
+    <string name="reminders">Rappels</string>
+    <string name="reminder">Rappel</string>
+    <string name="reminder_done">Fait ✓</string>
+    <string name="sms_reminder">Amparo : le rappel « %1$s » (%2$s) n\'a pas été confirmé dans l\'heure.</string>
+    <string name="sms_reminder_named">Amparo : %1$s n\'a pas confirmé le rappel « %2$s » (%3$s) dans l\'heure.</string>
+    <string name="sec_sos">Bouton SOS</string>
+    <string name="sos_hint">Un bouton rouge sur l\'écran d\'accueil. Après confirmation, il envoie un SMS à tous ceux de « Qui reçoit les alertes » et appelle le premier, en haut-parleur.</string>
+    <string name="sos_show">Afficher le bouton SOS</string>
+    <string name="reminders_hint">À l\'heure choisie, tous les jours ou seulement les jours choisis : plein écran, son et lecture à voix haute. Sans appui sur « Fait » dans l\'heure, la famille reçoit un SMS.</string>
+    <string name="reminders_on">Utiliser les rappels</string>
+    <string name="add_reminder">+ Ajouter un rappel</string>
+    <string name="nobody_reminders">(aucun rappel)</string>
+    <string name="reminder_example">ex. : Comprimé pour la tension</string>
+    <string name="reminder_at">Rappel à %s</string>
+    <string name="reminder_empty">Écrivez quoi rappeler</string>
+    <string name="sec_look">Apparence</string>
+    <string name="look_hint">Couleurs et taille du texte des écrans de la personne.</string>
+    <string name="theme">Couleurs</string>
+    <string name="text_size">Taille du texte</string>
+    <string-array name="themes">
+        <item>Clair</item>
+        <item>Sombre</item>
+        <item>Contraste élevé (noir et jaune)</item>
+        <item>Doux</item>
+    </string-array>
+    <string-array name="text_sizes">
+        <item>Normale</item>
+        <item>Grande</item>
+        <item>Très grande</item>
+    </string-array>
+    <string name="step_fullscreen">Afficher les rappels en plein écran, même téléphone verrouillé</string>
+    <string name="reminder_later">Plus tard</string>
+    <string name="torch_on">Allumer la lampe</string>
+    <string name="torch_off">Éteindre la lampe</string>
+    <string name="torch_show">Bouton lampe dans « Applis »</string>
+    <string name="sos_needs_family">Le bouton SOS n\'apparaît que si quelqu\'un figure dans « Qui reçoit les alertes ».</string>
+    <string name="sec_phone">Téléphone</string>
+    <string name="phone_hint">Pour revenir à l\'écran d\'accueil d\'origine du téléphone, choisissez-le dans « Changer d\'écran d\'accueil ». Amparo reste installé et peut être choisi à nouveau.</string>
+    <string name="change_home">Changer d\'écran d\'accueil</string>
+    <string name="phone_settings">Ouvrir les réglages du téléphone</string>
+    <string name="cant_open">Impossible d\'ouvrir</string>
+    <string name="back_home">← Retour à l\'écran d\'accueil</string>
+    <string name="reminder_days">Quels jours ?</string>
+    <string name="reminder_no_days">Choisissez au moins un jour</string>
+    <string name="every_day">Tous les jours</string>
 </resources>

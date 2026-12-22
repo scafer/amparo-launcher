@@ -47,14 +47,21 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (b == null) askPin();
-        else photoFor = b.getString("photoFor");
+        // Restored after the app was closed in the background: ask for the PIN again unless it was already given.
+        if (b != null) {
+            photoFor = b.getString("photoFor");
+            unlocked = b.getBoolean("unlocked");
+        }
+        if (!unlocked) askPin();
         LauncherActivity.fitBars(this, 0); // also when opened from the app icon
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         pad = (int) (16 * getResources().getDisplayMetrics().density);
         root.setPadding(pad, pad, pad, pad);
+
+        // 0. Always a visible way out, also for whoever does not know the system Back gesture.
+        homeButton(root);
 
         // 1. Status and remaining steps, each with its own button.
         summary = new TextView(this);
@@ -82,7 +89,10 @@ public class MainActivity extends Activity {
 
         // 3. People and apps
         for (int i = 0; i < LIST_KEYS.length; i++) listSection(root, i);
+        sosSection(root);
+        remindersSection(root);
         appsSection(root);
+        appearanceSection(root);
 
         // 4. Numbers that hardly anyone needs to change: hidden until asked for.
         final LinearLayout more = new LinearLayout(this);
@@ -99,7 +109,7 @@ public class MainActivity extends Activity {
         });
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        tlp.setMargins(0, pad * 2, 0, 0);
+        tlp.setMargins(0, pad, 0, 0);
         root.addView(toggle, tlp);
         root.addView(more);
         hours = number(more, R.string.f_hours, "hours", 12);
@@ -111,11 +121,21 @@ public class MainActivity extends Activity {
         status.setPadding(0, pad, 0, 0);
         more.addView(status);
 
-        // 5. About: version and project website (no donation wording: Play payments policy).
+        // 5. The phone itself: go back to the original home screen, or open Android settings.
+        title(root, R.string.sec_phone);
+        hint(root, R.string.phone_hint);
+        button(root, R.string.change_home, new View.OnClickListener() {
+            public void onClick(View v) { openSettings(Settings.ACTION_HOME_SETTINGS); }
+        });
+        button(root, R.string.phone_settings, new View.OnClickListener() {
+            public void onClick(View v) { openSettings(Settings.ACTION_SETTINGS); }
+        });
+
+        // 6. About: version and project website (no donation wording: Play payments policy).
         TextView about = new TextView(this);
         about.setTextSize(15);
         about.setGravity(Gravity.CENTER_HORIZONTAL);
-        about.setPadding(0, pad * 3, 0, 0);
+        about.setPadding(0, pad * 2, 0, 0);
         String ver = "";
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
         catch (PackageManager.NameNotFoundException ignored) { }
@@ -126,9 +146,37 @@ public class MainActivity extends Activity {
         linkButton(root, R.string.privacy_policy, R.string.privacy_url);
         linkButton(root, R.string.terms, R.string.terms_url);
 
+        homeButton(root);
+
         ScrollView sv = new ScrollView(this);
         sv.addView(root);
         setContentView(sv);
+    }
+
+    /** Saves and goes to the phone's home screen (Amparo, if it is the chosen one). */
+    private void homeButton(LinearLayout root) {
+        button(root, R.string.back_home, new View.OnClickListener() {
+            public void onClick(View v) {
+                save();
+                startActivity(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                finish();
+            }
+        });
+    }
+
+    /** Some phones lack the home screen page: then the general settings open instead. */
+    private void openSettings(String action) {
+        save();
+        try {
+            startActivity(new Intent(action));
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(Settings.ACTION_SETTINGS));
+            } catch (Exception ignored) {
+                toast(getString(R.string.cant_open));
+            }
+        }
     }
 
     private void linkButton(LinearLayout root, int label, final int url) {
@@ -163,6 +211,7 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putString("photoFor", photoFor);
+        out.putBoolean("unlocked", unlocked);
     }
 
     @Override
@@ -221,7 +270,7 @@ public class MainActivity extends Activity {
         t.setText(text);
         t.setTextSize(20);
         t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        t.setPadding(0, pad * 2, 0, pad / 4);
+        t.setPadding(0, pad + pad / 2, 0, pad / 4);
         root.addView(t);
     }
 
@@ -401,6 +450,7 @@ public class MainActivity extends Activity {
         }
         Prefs.p(this).edit().putString(LIST_KEYS[idx], s.toString()).apply();
         renderList(idx);
+        refresh(); // the SOS note depends on the family list
     }
 
     private String optsSummary(String opts) {
@@ -520,6 +570,241 @@ public class MainActivity extends Activity {
         return e;
     }
 
+    // ---- SOS, reminders and appearance ----
+
+    private boolean unlocked;
+
+    /** On/off switch stored as a boolean preference; onChange runs after each change. */
+    private android.widget.Switch toggle(LinearLayout root, int label, final String key, boolean def, final Runnable onChange) {
+        final android.widget.Switch sw = new android.widget.Switch(this);
+        sw.setText(label);
+        sw.setTextSize(17);
+        sw.setChecked(Prefs.p(this).getBoolean(key, def));
+        sw.setPadding(0, pad / 2, 0, pad / 2);
+        sw.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            public void onCheckedChanged(android.widget.CompoundButton b, boolean on) {
+                Prefs.p(MainActivity.this).edit().putBoolean(key, on).apply();
+                if (onChange != null) onChange.run();
+            }
+        });
+        root.addView(sw);
+        return sw;
+    }
+
+    private void sosSection(LinearLayout root) {
+        title(root, R.string.sec_sos);
+        hint(root, R.string.sos_hint);
+        toggle(root, R.string.sos_show, "sos", true, new Runnable() {
+            public void run() { refresh(); }
+        });
+        sosNote = new TextView(this);
+        sosNote.setText(R.string.sos_needs_family);
+        sosNote.setTextColor(0xFFE65100);
+        sosNote.setTextSize(15);
+        root.addView(sosNote);
+    }
+
+    private TextView sosNote;
+
+    private LinearLayout remindersBox;
+    private View remindersAdd;
+
+    private void remindersSection(LinearLayout root) {
+        title(root, R.string.reminders);
+        hint(root, R.string.reminders_hint);
+        toggle(root, R.string.reminders_on, "remindersOn", true, new Runnable() {
+            public void run() {
+                Reminders.schedule(MainActivity.this);
+                renderReminders();
+            }
+        });
+        remindersBox = new LinearLayout(this);
+        remindersBox.setOrientation(LinearLayout.VERTICAL);
+        root.addView(remindersBox);
+        button(root, R.string.add_reminder, new View.OnClickListener() {
+            public void onClick(View v) { addReminder(); }
+        });
+        remindersAdd = root.getChildAt(root.getChildCount() - 1);
+        renderReminders();
+    }
+
+    @android.annotation.SuppressLint("SetTextI18n") // time and text written by the family
+    private void renderReminders() {
+        remindersBox.removeAllViews();
+        boolean on = Reminders.on(this);
+        remindersBox.setVisibility(on ? View.VISIBLE : View.GONE);
+        if (remindersAdd != null) remindersAdd.setVisibility(on ? View.VISIBLE : View.GONE);
+        final ArrayList<String[]> items = Reminders.saved(this);
+        if (items.isEmpty()) {
+            TextView e = new TextView(this);
+            e.setText(R.string.nobody_reminders);
+            remindersBox.addView(e);
+        }
+        for (final String[] r : items) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(pad, pad / 2, pad / 2, pad / 2);
+            android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+            bg.setColor(0xFFECEFF1);
+            bg.setCornerRadius(pad);
+            row.setBackground(bg);
+            TextView t = new TextView(this);
+            t.setText(r[0] + "   " + r[1] + "\n" + daysLabel(r[2]));
+            t.setTextSize(18);
+            row.addView(t, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            Button del = new Button(this);
+            del.setText(R.string.remove);
+            del.setTextColor(0xFFC62828);
+            del.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setMessage(getString(R.string.remove_q, r[1]))
+                            .setPositiveButton(R.string.remove, (d, w) -> {
+                                ArrayList<String[]> all = Reminders.saved(MainActivity.this);
+                                for (int i = 0; i < all.size(); i++) {
+                                    if (all.get(i)[0].equals(r[0]) && all.get(i)[1].equals(r[1])) {
+                                        all.remove(i);
+                                        break;
+                                    }
+                                }
+                                Reminders.store(MainActivity.this, all);
+                                renderReminders();
+                            })
+                            .setNegativeButton(R.string.cancel, null)
+                            .show();
+                }
+            });
+            row.addView(del);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMargins(0, pad / 2, 0, pad / 2);
+            remindersBox.addView(row, lp);
+        }
+    }
+
+    /** Time first (clock picker), then the text. */
+    private void addReminder() {
+        if (Reminders.saved(this).size() >= Reminders.MAX) {
+            toast(getString(R.string.max_n, Reminders.MAX));
+            return;
+        }
+        new android.app.TimePickerDialog(this, (picker, h, m) -> {
+            final String time = String.format(Locale.ROOT, "%02d:%02d", h, m);
+            final EditText text = new EditText(this);
+            text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+            text.setHint(R.string.reminder_example);
+            LinearLayout wrap = new LinearLayout(this);
+            wrap.setPadding(pad, 0, pad, 0);
+            wrap.addView(text, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT));
+            new AlertDialog.Builder(this)
+                    .setTitle(getString(R.string.reminder_at, time))
+                    .setView(wrap)
+                    .setPositiveButton(R.string.save, (d, w) -> {
+                        String t = text.getText().toString().trim();
+                        if (t.isEmpty()) {
+                            toast(getString(R.string.reminder_empty));
+                            return;
+                        }
+                        chooseDays(time, t);
+                    })
+                    .setNegativeButton(R.string.cancel, null)
+                    .show();
+        }, 9, 0, true).show();
+    }
+
+    /** Calendar.DAY_OF_WEEK values, Monday first (as in every country of the app's languages). */
+    private static final int[] WEEK = {2, 3, 4, 5, 6, 7, 1};
+
+    private static int[] weekOrder() { return WEEK; }
+
+    /** Last step of a new reminder: which days. All ticked = every day (stored as empty). */
+    private void chooseDays(final String time, final String text) {
+        final int[] order = weekOrder();
+        String[] names = new java.text.DateFormatSymbols().getWeekdays();
+        final String[] labels = new String[7];
+        final boolean[] on = new boolean[7];
+        for (int i = 0; i < 7; i++) {
+            labels[i] = names[order[i]];
+            on[i] = true;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.reminder_days)
+                .setMultiChoiceItems(labels, on, (d, w, c) -> on[w] = c)
+                .setPositiveButton(R.string.save, (d, w) -> {
+                    StringBuilder days = new StringBuilder();
+                    for (int i = 0; i < 7; i++) if (on[i]) days.append(order[i]);
+                    if (days.length() == 0) {
+                        toast(getString(R.string.reminder_no_days));
+                        return;
+                    }
+                    ArrayList<String[]> all = Reminders.saved(this);
+                    all.add(new String[]{time, text, days.length() == 7 ? "" : days.toString()});
+                    Reminders.store(this, all);
+                    renderReminders();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    private String daysLabel(String days) {
+        if (days.isEmpty()) return getString(R.string.every_day);
+        String[] names = new java.text.DateFormatSymbols().getShortWeekdays();
+        StringBuilder s = new StringBuilder();
+        for (int d : weekOrder()) {
+            if (days.indexOf((char) ('0' + d)) >= 0) s.append(s.length() > 0 ? ", " : "").append(names[d]);
+        }
+        return s.toString();
+    }
+
+    private Button themeButton, sizeButton;
+
+    private void appearanceSection(LinearLayout root) {
+        title(root, R.string.sec_look);
+        hint(root, R.string.look_hint);
+        button(root, R.string.theme, new View.OnClickListener() {
+            public void onClick(View v) {
+                pickOne(R.string.theme, R.array.themes, Theme.KEYS, "theme", "light");
+            }
+        });
+        themeButton = (Button) root.getChildAt(root.getChildCount() - 1);
+        button(root, R.string.text_size, new View.OnClickListener() {
+            public void onClick(View v) {
+                pickOne(R.string.text_size, R.array.text_sizes, null, "textSize", "0");
+            }
+        });
+        sizeButton = (Button) root.getChildAt(root.getChildCount() - 1);
+        showLook();
+    }
+
+    @android.annotation.SuppressLint("SetTextI18n") // label and value already translated
+    private void showLook() {
+        String[] themes = getResources().getStringArray(R.array.themes);
+        String[] sizes = getResources().getStringArray(R.array.text_sizes);
+        int t = java.util.Arrays.asList(Theme.KEYS).indexOf(Prefs.get(this, "theme", "light"));
+        int s = Math.max(0, Math.min(sizes.length - 1, Prefs.getInt(this, "textSize", 0)));
+        themeButton.setText(getString(R.string.theme) + ": " + themes[Math.max(0, t)]);
+        sizeButton.setText(getString(R.string.text_size) + ": " + sizes[s]);
+    }
+
+    /** Single choice; keys == null stores the position as an int. */
+    private void pickOne(int title, int labels, final String[] keys, final String pref, String def) {
+        int current = keys == null ? Prefs.getInt(this, pref, 0)
+                : java.util.Arrays.asList(keys).indexOf(Prefs.get(this, pref, def));
+        new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setSingleChoiceItems(labels, current, (d, w) -> {
+                    android.content.SharedPreferences.Editor e = Prefs.p(this).edit();
+                    if (keys == null) e.putInt(pref, w);
+                    else e.putString(pref, keys[w]);
+                    e.apply();
+                    showLook();
+                    d.dismiss();
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
     // ---- apps for the home screen "Apps" button ----
 
     private static final int APPS_MAX = 6;
@@ -528,6 +813,7 @@ public class MainActivity extends Activity {
     private void appsSection(LinearLayout root) {
         title(root, R.string.apps);
         hint(root, R.string.apps_hint);
+        toggle(root, R.string.torch_show, "torch", false, null);
         appsSummary = new TextView(this);
         appsSummary.setTextSize(15);
         root.addView(appsSummary);
@@ -599,10 +885,10 @@ public class MainActivity extends Activity {
         Button x = new Button(this);
         x.setText(text);
         x.setOnClickListener(l);
-        // Space between buttons: avoids pressing the one next to it.
+        // A little space between buttons (the button's own shadow inset adds some more).
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.setMargins(0, pad / 2, 0, pad / 2);
+        lp.setMargins(0, pad / 8, 0, pad / 8);
         root.addView(x, lp);
     }
 
@@ -706,6 +992,17 @@ public class MainActivity extends Activity {
                 .isNotificationPolicyAccessGranted(), new Runnable() {
             public void run() { startActivity(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)); }
         });
+        if (Build.VERSION.SDK_INT >= 34 && Reminders.on(this) && !Reminders.saved(this).isEmpty()) {
+            left += step(R.string.step_fullscreen, getSystemService(android.app.NotificationManager.class)
+                    .canUseFullScreenIntent(), new Runnable() {
+                public void run() {
+                    startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                            Uri.parse("package:" + getPackageName())));
+                }
+            });
+        }
+        if (sosNote != null) sosNote.setVisibility(Prefs.p(this).getBoolean("sos", true)
+                && Prefs.people(this, "family").isEmpty() ? View.VISIBLE : View.GONE);
         summary.setText(left == 0 ? getString(R.string.st_all_ready)
                 : getResources().getQuantityString(R.plurals.st_steps_left, left, left));
         summary.setTextColor(left == 0 ? 0xFF2E7D32 : 0xFFE65100);
@@ -749,7 +1046,10 @@ public class MainActivity extends Activity {
     /** Hides the settings until the PIN is right; a wrong PIN or Cancel closes the screen. */
     private void askPin() {
         final String pin = Prefs.get(this, "pin", "");
-        if (pin.isEmpty()) return;
+        if (pin.isEmpty()) {
+            unlocked = true;
+            return;
+        }
         final View content = findViewById(android.R.id.content);
         content.setVisibility(View.INVISIBLE);
         final EditText e = new EditText(this);
@@ -761,6 +1061,7 @@ public class MainActivity extends Activity {
                 .setPositiveButton(R.string.ok, new android.content.DialogInterface.OnClickListener() {
                     public void onClick(android.content.DialogInterface d, int w) {
                         if (pin.equals(e.getText().toString().trim())) {
+                            unlocked = true;
                             content.setVisibility(View.VISIBLE);
                         } else {
                             Toast.makeText(MainActivity.this, R.string.pin_wrong, Toast.LENGTH_SHORT).show();

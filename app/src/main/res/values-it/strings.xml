@@ -112,7 +112,61 @@
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="terms">Condizioni d\'uso</string>
     <string name="disclosure_title">Prima di consentire</string>
-    <string name="disclosure_text">Amparo Launcher usa questi permessi solo su questo telefono:\n\n• Registro chiamate e telefono: per rispondere automaticamente solo alle persone scelte e mostrare l\'ultima chiamata persa.\n• SMS: per inviare avvisi solo ai familiari scelti (telefono inutilizzato per ore, batteria scarica, controllo settimanale). L\'app non legge mai gli SMS.\n• Contatti: per mostrare nomi e foto e scegliere le persone.\n\nNulla viene inviato allo sviluppatore né ad altri.</string>
+    <string name="disclosure_text">Amparo Launcher usa questi permessi solo su questo telefono:\n\n• Registro chiamate e telefono: per rispondere automaticamente solo alle persone scelte e mostrare l\'ultima chiamata persa.\n• SMS: per inviare avvisi solo ai familiari scelti (telefono inutilizzato per ore, batteria scarica, controllo settimanale, pulsante SOS, promemoria non confermato). L\'app non legge mai gli SMS.\n• Contatti: per mostrare nomi e foto e scegliere le persone.\n\nNulla viene inviato allo sviluppatore né ad altri.</string>
     <string name="disclosure_ok">Continua</string>
     <string name="disclosure_later">Non ora</string>
+    <string name="say_time_hint">sentire l\'ora</string>
+    <string name="say_time">Sono le %1$s. %2$s.</string>
+    <string name="sos">SOS – Chiedi aiuto</string>
+    <string name="sos_q">Chiedere aiuto alla famiglia?</string>
+    <string name="sos_yes">Sì, chiedi aiuto</string>
+    <string name="sms_sos">SOS (Amparo): è stato chiesto aiuto da questo telefono. Chiama subito.</string>
+    <string name="sms_sos_named">SOS (Amparo): %1$s ha chiesto aiuto. Chiama subito.</string>
+    <string name="sos_sent">Aiuto richiesto. Chiamata alla famiglia…</string>
+    <string name="reminder_card">%1$s (%2$s)\nTocca quando fatto</string>
+    <string name="reminders">Promemoria</string>
+    <string name="reminder">Promemoria</string>
+    <string name="reminder_done">Fatto ✓</string>
+    <string name="sms_reminder">Amparo: il promemoria \"%1$s\" (%2$s) non è stato confermato entro un\'ora.</string>
+    <string name="sms_reminder_named">Amparo: %1$s non ha confermato il promemoria \"%2$s\" (%3$s) entro un\'ora.</string>
+    <string name="sec_sos">Pulsante SOS</string>
+    <string name="sos_hint">Un pulsante rosso nella schermata iniziale. Dopo la conferma invia un SMS a tutti in \"Chi riceve gli avvisi\" e chiama il primo, in vivavoce.</string>
+    <string name="sos_show">Mostra il pulsante SOS</string>
+    <string name="reminders_hint">All\'ora scelta, ogni giorno o solo nei giorni scelti: schermo intero, suono e lettura ad alta voce. Se \"Fatto\" non viene toccato entro un\'ora, la famiglia riceve un SMS.</string>
+    <string name="reminders_on">Usa i promemoria</string>
+    <string name="add_reminder">+ Aggiungi promemoria</string>
+    <string name="nobody_reminders">(nessun promemoria)</string>
+    <string name="reminder_example">es. Pastiglia della pressione</string>
+    <string name="reminder_at">Promemoria alle %s</string>
+    <string name="reminder_empty">Scrivi cosa ricordare</string>
+    <string name="sec_look">Aspetto</string>
+    <string name="look_hint">Colori e dimensione del testo delle schermate della persona.</string>
+    <string name="theme">Colori</string>
+    <string name="text_size">Dimensione del testo</string>
+    <string-array name="themes">
+        <item>Chiaro</item>
+        <item>Scuro</item>
+        <item>Alto contrasto (nero e giallo)</item>
+        <item>Caldo</item>
+    </string-array>
+    <string-array name="text_sizes">
+        <item>Normale</item>
+        <item>Grande</item>
+        <item>Molto grande</item>
+    </string-array>
+    <string name="step_fullscreen">Mostra i promemoria a schermo intero, anche con il telefono bloccato</string>
+    <string name="reminder_later">Più tardi</string>
+    <string name="torch_on">Accendi la torcia</string>
+    <string name="torch_off">Spegni la torcia</string>
+    <string name="torch_show">Pulsante torcia in \"App\"</string>
+    <string name="sos_needs_family">Il pulsante SOS appare solo quando c\'è qualcuno in \"Chi riceve gli avvisi\".</string>
+    <string name="sec_phone">Telefono</string>
+    <string name="phone_hint">Per tornare alla schermata iniziale originale del telefono, sceglila in \"Cambia schermata iniziale\". Amparo resta installato e si può scegliere di nuovo.</string>
+    <string name="change_home">Cambia schermata iniziale</string>
+    <string name="phone_settings">Apri le impostazioni del telefono</string>
+    <string name="cant_open">Impossibile aprire</string>
+    <string name="back_home">← Torna alla schermata iniziale</string>
+    <string name="reminder_days">In quali giorni?</string>
+    <string name="reminder_no_days">Scegli almeno un giorno</string>
+    <string name="every_day">Tutti i giorni</string>
 </resources>

@@ -120,7 +120,61 @@
     <string name="privacy_policy">Política de privacidade</string>
     <string name="terms">Termos de utilização</string>
     <string name="disclosure_title">Antes de autorizar</string>
-    <string name="disclosure_text">O Amparo Launcher usa estas autorizações só neste telefone:\n\n• Registo de chamadas e telefone: para atender sozinho apenas as pessoas escolhidas e mostrar a última chamada perdida.\n• SMS: para enviar avisos só aos familiares escolhidos (telefone sem uso durante horas, bateria fraca, verificação semanal). A app nunca lê SMS.\n• Contactos: para mostrar nomes e fotos e escolher pessoas.\n\nNada é enviado ao programador nem a mais ninguém.</string>
+    <string name="disclosure_text">O Amparo Launcher usa estas autorizações só neste telefone:\n\n• Registo de chamadas e telefone: para atender sozinho apenas as pessoas escolhidas e mostrar a última chamada perdida.\n• SMS: para enviar avisos só aos familiares escolhidos (telefone sem uso durante horas, bateria fraca, verificação semanal, botão SOS, lembrete não confirmado). A app nunca lê SMS.\n• Contactos: para mostrar nomes e fotos e escolher pessoas.\n\nNada é enviado ao programador nem a mais ninguém.</string>
     <string name="disclosure_ok">Continuar</string>
     <string name="disclosure_later">Agora não</string>
+    <string name="say_time_hint">ouvir as horas</string>
+    <string name="say_time">São %1$s. %2$s.</string>
+    <string name="sos">SOS – Pedir ajuda</string>
+    <string name="sos_q">Pedir ajuda à família?</string>
+    <string name="sos_yes">Sim, pedir ajuda</string>
+    <string name="sms_sos">SOS (Amparo): foi pedida ajuda neste telemóvel. Ligue já, por favor.</string>
+    <string name="sms_sos_named">SOS (Amparo): %1$s pediu ajuda. Ligue já, por favor.</string>
+    <string name="sos_sent">Ajuda pedida. A ligar à família…</string>
+    <string name="reminder_card">%1$s (%2$s)\nToque quando fizer</string>
+    <string name="reminders">Lembretes</string>
+    <string name="reminder">Lembrete</string>
+    <string name="reminder_done">Feito ✓</string>
+    <string name="sms_reminder">Amparo: o lembrete \"%1$s\" (%2$s) não foi confirmado durante uma hora.</string>
+    <string name="sms_reminder_named">Amparo: %1$s não confirmou o lembrete \"%2$s\" (%3$s) durante uma hora.</string>
+    <string name="sec_sos">Botão SOS</string>
+    <string name="sos_hint">Um botão vermelho no ecrã inicial. Depois de confirmar, envia SMS a todos em \"Quem recebe os avisos\" e liga ao primeiro, em alta voz.</string>
+    <string name="sos_show">Mostrar o botão SOS</string>
+    <string name="reminders_hint">À hora escolhida, todos os dias ou só nos dias escolhidos: ecrã inteiro, som e leitura em voz alta. Se não tocar em \"Feito\" numa hora, a família recebe um SMS.</string>
+    <string name="reminders_on">Usar lembretes</string>
+    <string name="add_reminder">+ Adicionar lembrete</string>
+    <string name="nobody_reminders">(sem lembretes)</string>
+    <string name="reminder_example">ex.: Comprimido da tensão</string>
+    <string name="reminder_at">Lembrete às %s</string>
+    <string name="reminder_empty">Escreva o que lembrar</string>
+    <string name="sec_look">Aspeto</string>
+    <string name="look_hint">Cores e tamanho da letra dos ecrãs da pessoa.</string>
+    <string name="theme">Cores</string>
+    <string name="text_size">Tamanho da letra</string>
+    <string-array name="themes">
+        <item>Claro</item>
+        <item>Escuro</item>
+        <item>Alto contraste (preto e amarelo)</item>
+        <item>Suave</item>
+    </string-array>
+    <string-array name="text_sizes">
+        <item>Normal</item>
+        <item>Grande</item>
+        <item>Muito grande</item>
+    </string-array>
+    <string name="step_fullscreen">Mostrar os lembretes em ecrã inteiro, também com o telemóvel bloqueado</string>
+    <string name="reminder_later">Mais tarde</string>
+    <string name="torch_on">Acender a lanterna</string>
+    <string name="torch_off">Apagar a lanterna</string>
+    <string name="torch_show">Botão da lanterna em \"Apps\"</string>
+    <string name="sos_needs_family">O botão SOS só aparece quando houver alguém em \"Quem recebe os avisos\".</string>
+    <string name="sec_phone">Telemóvel</string>
+    <string name="phone_hint">Para voltar ao ecrã inicial original do telemóvel, escolha-o em \"Mudar o ecrã inicial\". O Amparo continua instalado e pode ser escolhido de novo.</string>
+    <string name="change_home">Mudar o ecrã inicial</string>
+    <string name="phone_settings">Abrir as definições do telemóvel</string>
+    <string name="cant_open">Não foi possível abrir</string>
+    <string name="back_home">← Voltar ao ecrã inicial</string>
+    <string name="reminder_days">Em que dias?</string>
+    <string name="reminder_no_days">Escolha pelo menos um dia</string>
+    <string name="every_day">Todos os dias</string>
 </resources>

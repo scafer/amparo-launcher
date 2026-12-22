@@ -7,6 +7,11 @@ A simple, safe home screen for Android, for anyone who finds smartphones hard: o
 - **Missed calls** show as a big red card on the home screen; one tap calls back.
 - **Warnings to family by SMS:** if the phone is not used for many hours (sleep hours don't count), when the battery is low, and a weekly "all working" message.
 - **Ringer comes back:** if the ringer is turned down, silenced or put on Do not disturb, it goes back to full volume after 30–45 minutes (not at night).
+- **SOS button (can be turned off):** a red button on the home screen. After a confirmation it sends an SMS to the family and calls the first family member on speaker.
+- **Reminders (can be turned off):** reminders (medicine, meals…), every day or on chosen weekdays, open full screen with sound and are read out loud. "Done" confirms; if nobody confirms within an hour, the family gets an SMS.
+- **Colour themes and text size:** light, dark, high contrast (black and yellow, for low vision) and warm; normal, large or extra large text.
+- **Talking clock:** tapping the time says the time and date out loud.
+- **Flashlight (optional):** a big on/off button in "Apps"; it switches off when leaving the screen.
 - **Settings behind a PIN** (hold the clock for 5 seconds), with a checklist that says what is still missing.
 
 No internet, no ads, no tracking, no accounts. Nothing leaves the phone except the SMS warnings the family asked for. See [PRIVACY.md](PRIVACY.md).
@@ -42,7 +47,8 @@ No dependencies besides the Android framework. Why it is not on Google Play: [PL
 
 - WhatsApp/Telegram auto-answer depends on their notification buttons; an update of those apps can break it.
 - An answered video call turns on the camera and microphone without a tap. The person must know and agree.
-- With the phone off or without signal no SMS is sent. **This is not an emergency system.**
+- With the phone off or without signal no SMS is sent. **This is not an emergency system**, and the SOS button does not call the emergency services.
+- Reminders show over the lock screen only if "full screen" is allowed (Android 14+ asks for it in the setup checklist).
 
 ## Support
 

@@ -11,6 +11,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         Monitor.check(c);
         Monitor.keepRinger(c);
         Monitor.weekly(c);
+        Reminders.schedule(c);
         try {
             c.startForegroundService(new Intent(c, WatchService.class));
         } catch (Exception e) {

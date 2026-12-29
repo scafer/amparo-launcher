@@ -178,4 +178,10 @@
     <string name="sms_back">Amparo : le téléphone a été réutilisé à %1$s.</string>
     <string name="sms_back_named">Amparo : le téléphone de %1$s a été réutilisé à %2$s.</string>
     <string name="daily_on">Envoyer le SMS \"tout fonctionne\" tous les jours, pas seulement le dimanche</string>
+    <string name="change_on">Autoriser aussi les changements par SMS</string>
+    <string name="change_hint">Si \"Répondre aux demandes d\'état\" est activé, les mêmes personnes, avec le même PIN, peuvent aussi envoyer :\n\"Amparo 1234 heures 6\" : heures sans utilisation avant l\'alerte\n\"Amparo 1234 sommeil 22 8\" : heures de sommeil\n\"Amparo 1234 son\" : sonnerie au maximum\nToute la liste reçoit un SMS à chaque changement.</string>
+    <string name="sms_change_off">Amparo : les changements par SMS sont désactivés sur ce téléphone.</string>
+    <string name="sms_change_invalid">Amparo : rien n\'a été changé. Heures sans utilisation : de 1 à 72 ; heures de sommeil : de 0 à 23.</string>
+    <string name="sms_change_done">Amparo : %1$s a changé les réglages par SMS. Alerte après %2$d heures sans utilisation. Heures de sommeil : de %3$d à %4$d.</string>
+    <string name="sms_change_sound">Amparo : %1$s a demandé par SMS d\'augmenter la sonnerie.</string>
 </resources>

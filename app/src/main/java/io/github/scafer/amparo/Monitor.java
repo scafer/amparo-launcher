@@ -56,7 +56,7 @@ final class Monitor {
     }
 
     /** The count restarts every morning: a limit longer than the waking day would never be reached. */
-    private static int limitHours(Context c) {
+    static int limitHours(Context c) {
         int limit = Prefs.getInt(c, "hours", 12);
         int sleep = Math.floorMod(Prefs.getInt(c, "quietEnd", 8) - Prefs.getInt(c, "quietStart", 22), 24);
         if (sleep > 0) limit = Math.min(limit, 24 - sleep - 1);
@@ -159,9 +159,17 @@ final class Monitor {
         }
         if (now - since < RESTORE_AFTER_MS) return;
         if (inQuiet(c, now)) return; // leave it at night; restore in the morning if still low
+        ringerToMax(c);
+        Prefs.p(c).edit().putLong("ringLoweredAt", 0).apply();
+    }
+
+    static void ringerToMax(Context c) {
+        AudioManager am = c.getSystemService(AudioManager.class);
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
         // Each step can fail on its own (e.g. Do not disturb without access): try the others anyway.
         try {
-            if (dnd && nm.isNotificationPolicyAccessGranted()) {
+            if (nm.getCurrentInterruptionFilter() != NotificationManager.INTERRUPTION_FILTER_ALL
+                    && nm.isNotificationPolicyAccessGranted()) {
                 nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL);
             }
         } catch (Exception ignored) {
@@ -171,10 +179,9 @@ final class Monitor {
         } catch (Exception ignored) {
         }
         try {
-            am.setStreamVolume(AudioManager.STREAM_RING, max, 0);
+            am.setStreamVolume(AudioManager.STREAM_RING, am.getStreamMaxVolume(AudioManager.STREAM_RING), 0);
         } catch (Exception ignored) {
         }
-        Prefs.p(c).edit().putLong("ringLoweredAt", 0).apply();
     }
 
     /**

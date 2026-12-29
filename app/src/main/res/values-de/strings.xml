@@ -174,4 +174,10 @@
     <string name="sms_back">Amparo: Das Handy wurde um %1$s wieder benutzt.</string>
     <string name="sms_back_named">Amparo: Das Handy von %1$s wurde um %2$s wieder benutzt.</string>
     <string name="daily_on">Die SMS \"Alles funktioniert\" jeden Tag senden, nicht nur sonntags</string>
+    <string name="change_on">Auch Änderungen per SMS erlauben</string>
+    <string name="change_hint">Wenn \"Statusanfragen beantworten\" eingeschaltet ist, können dieselben Personen mit derselben PIN auch senden:\n\"Amparo 1234 stunden 6\": Stunden ohne Nutzung bis zur Warnung\n\"Amparo 1234 schlaf 22 8\": Schlafenszeit\n\"Amparo 1234 ton\": Klingelton auf Maximum\nAlle auf der Liste erhalten zu jeder Änderung eine SMS.</string>
+    <string name="sms_change_off">Amparo: Änderungen per SMS sind auf diesem Handy ausgeschaltet.</string>
+    <string name="sms_change_invalid">Amparo: Nichts geändert. Stunden ohne Nutzung: 1 bis 72, Schlafenszeit: 0 bis 23.</string>
+    <string name="sms_change_done">Amparo: %1$s hat die Einstellungen per SMS geändert. Warnung nach %2$d Stunden ohne Nutzung. Schlafenszeit: %3$d bis %4$d Uhr.</string>
+    <string name="sms_change_sound">Amparo: %1$s hat per SMS gebeten, den Klingelton lauter zu stellen.</string>
 </resources>

@@ -174,4 +174,10 @@
     <string name="sms_back">Amparo: de telefoon is om %1$s weer gebruikt.</string>
     <string name="sms_back_named">Amparo: de telefoon van %1$s is om %2$s weer gebruikt.</string>
     <string name="daily_on">De sms \"alles werkt\" elke dag sturen, niet alleen op zondag</string>
+    <string name="change_on">Ook wijzigingen via sms toestaan</string>
+    <string name="change_hint">Als \"Statusvragen beantwoorden\" aanstaat, kunnen dezelfde personen met dezelfde pincode ook sturen:\n\"Amparo 1234 uren 6\": uren zonder gebruik tot de waarschuwing\n\"Amparo 1234 slaap 22 8\": slaapuren\n\"Amparo 1234 geluid\": beltoon op maximum\nIedereen op de lijst krijgt een sms over elke wijziging.</string>
+    <string name="sms_change_off">Amparo: wijzigingen via sms staan uit op deze telefoon.</string>
+    <string name="sms_change_invalid">Amparo: niets gewijzigd. Uren zonder gebruik: 1 tot 72, slaapuren: 0 tot 23.</string>
+    <string name="sms_change_done">Amparo: %1$s heeft de instellingen via sms gewijzigd. Waarschuwing na %2$d uur zonder gebruik. Slaapuren: %3$d tot %4$d.</string>
+    <string name="sms_change_sound">Amparo: %1$s heeft via sms gevraagd de beltoon harder te zetten.</string>
 </resources>

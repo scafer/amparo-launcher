@@ -182,4 +182,10 @@
     <string name="sms_back">Amparo: telefon jest znowu używany (%1$s).</string>
     <string name="sms_back_named">Amparo: telefon %1$s jest znowu używany (%2$s).</string>
     <string name="daily_on">Wysyłaj SMS \"wszystko działa\" codziennie, nie tylko w niedzielę</string>
+    <string name="change_on">Zezwalaj też na zmiany przez SMS</string>
+    <string name="change_hint">Gdy \"Odpowiadaj na pytania o stan\" jest włączone, te same osoby z tym samym PIN-em mogą też wysłać:\n\"Amparo 1234 godziny 6\": godziny bez użycia do ostrzeżenia\n\"Amparo 1234 sen 22 8\": godziny snu\n\"Amparo 1234 dźwięk\": dzwonek na maksimum\nKażda osoba z listy dostaje SMS o każdej zmianie.</string>
+    <string name="sms_change_off">Amparo: zmiany przez SMS są wyłączone w tym telefonie.</string>
+    <string name="sms_change_invalid">Amparo: nic nie zmieniono. Godziny bez użycia: od 1 do 72, godziny snu: od 0 do 23.</string>
+    <string name="sms_change_done">Amparo: zmiana ustawień przez SMS (%1$s). Ostrzeżenie po %2$d godz. bez użycia. Godziny snu: od %3$d do %4$d.</string>
+    <string name="sms_change_sound">Amparo: prośba przez SMS o podgłośnienie dzwonka (%1$s).</string>
 </resources>

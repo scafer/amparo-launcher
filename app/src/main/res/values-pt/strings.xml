@@ -186,4 +186,10 @@
     <string name="sms_back">Amparo: o telemóvel voltou a ser usado às %1$s.</string>
     <string name="sms_back_named">Amparo: o telemóvel de %1$s voltou a ser usado às %2$s.</string>
     <string name="daily_on">Enviar o SMS \"tudo a funcionar\" todos os dias, e não só ao domingo</string>
+    <string name="change_on">Permitir também alterações por SMS</string>
+    <string name="change_hint">Com \"Responder a pedidos de estado\" ligado, as mesmas pessoas, com o mesmo PIN, também podem enviar:\n\"Amparo 1234 horas 6\": horas sem uso até avisar\n\"Amparo 1234 sono 22 8\": horas de sono\n\"Amparo 1234 som\": toque no máximo\nTodos os da lista recebem um SMS sobre cada alteração.</string>
+    <string name="sms_change_off">Amparo: as alterações por SMS estão desligadas neste telemóvel.</string>
+    <string name="sms_change_invalid">Amparo: nada foi alterado. As horas sem uso vão de 1 a 72 e as horas de sono de 0 a 23.</string>
+    <string name="sms_change_done">Amparo: %1$s alterou as definições por SMS. Avisa após %2$d horas sem uso. Horas de sono: das %3$d às %4$d.</string>
+    <string name="sms_change_sound">Amparo: %1$s pediu por SMS para subir o toque.</string>
 </resources>

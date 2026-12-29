@@ -14,6 +14,7 @@ A simpler phone for people who need less complication: older people, people with
    - when the battery runs low (once per discharge);
    - every Sunday, or every day if turned on in More options (12:00–20:00): "all working", with the battery level and the last use. If it stops arriving, something has stopped.
    - in reply to **"Amparo 1234 status"**, if **Status by SMS** is on (More options; off by default): battery, last use and ringer volume. Only for people in "Who gets the warnings" and with the PIN chosen there; after 3 wrong PINs it ignores requests for 1 hour. It must be sent as SMS, not RCS chat.
+     With **Also allow changes by SMS** on too (off by default), the same people can send "Amparo 1234 **hours 6**" (hours unused before warning), "**sleep 22 8**" (sleep hours) and "**sound**" (ringer to maximum). Everyone in the list gets an SMS about each change. Contacts, lists and PINs can never be changed by SMS;
    An SMS that cannot leave the phone (no signal, airplane mode) is tried again about every 15 minutes, for up to a day.
 7. **SOS button** (on by default, can be turned off): red, at the bottom of the home screen. It asks "Ask the family for help?"; the big red button sends an SMS to everyone in "Who gets the warnings" and calls the first one on speaker. Hidden while that list is empty.
 8. **Reminders** (on by default, can be turned off; none until the family adds them): at the chosen time (every day, or only on the weekdays ticked when adding it) the phone shows the reminder full screen (also when locked), plays a sound and reads it out loud every 30 s for up to 10 minutes. **Done** confirms; **Later** leaves an orange card on the home screen. Not confirmed within an hour: one SMS to the family.
@@ -67,7 +68,7 @@ To get back to the settings: **hold the clock for 5 seconds** on the home screen
 - [ ] Every home screen button: every way to call
 - [ ] Holding the clock asks for the PIN; so does the app icon
 - [ ] Real warning: set "Hours unused" to 1, leave the phone idle, confirm the SMS, then set it back to 12
-- [ ] Status by SMS (if turned on): "Amparo PIN status" gets a reply; with a wrong PIN it does not
+- [ ] Status by SMS (if turned on): "Amparo PIN status" gets a reply; with a wrong PIN it does not; with changes on, "Amparo PIN hours 12" reaches everyone in the list
 - [ ] SOS: the family gets the SMS and the first one is called
 - [ ] A reminder 2 minutes ahead, with the screen off: it turns the screen on, rings and speaks; "Done" removes it
 - [ ] Restart the phone and repeat the tests

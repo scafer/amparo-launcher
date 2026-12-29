@@ -178,4 +178,10 @@
     <string name="sms_back">Amparo: el móvil se ha vuelto a usar (%1$s).</string>
     <string name="sms_back_named">Amparo: el móvil de %1$s se ha vuelto a usar (%2$s).</string>
     <string name="daily_on">Enviar el SMS \"todo funciona\" todos los días, no solo los domingos</string>
+    <string name="change_on">Permitir también cambios por SMS</string>
+    <string name="change_hint">Con \"Responder a peticiones de estado\" activado, las mismas personas, con el mismo PIN, también pueden enviar:\n\"Amparo 1234 horas 6\": horas sin uso antes de avisar\n\"Amparo 1234 sueño 22 8\": horas de sueño\n\"Amparo 1234 sonido\": timbre al máximo\nTodos los de la lista reciben un SMS sobre cada cambio.</string>
+    <string name="sms_change_off">Amparo: los cambios por SMS están desactivados en este móvil.</string>
+    <string name="sms_change_invalid">Amparo: no se ha cambiado nada. Las horas sin uso van de 1 a 72 y las de sueño de 0 a 23.</string>
+    <string name="sms_change_done">Amparo: %1$s ha cambiado los ajustes por SMS. Avisa tras %2$d horas sin uso. Horas de sueño: de %3$d a %4$d.</string>
+    <string name="sms_change_sound">Amparo: %1$s ha pedido por SMS subir el timbre.</string>
 </resources>

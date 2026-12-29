@@ -7,7 +7,7 @@ A simple, safe home screen for Android, for anyone who finds smartphones hard: o
 - **Missed calls** show as a big red card on the home screen; one tap calls back.
 - **Warnings to family by SMS:** if the phone is not used for many hours (sleep hours don't count), when the battery is low, and a weekly (or daily) "all working" message.
 - **Ringer comes back:** if the ringer is turned down, silenced or put on Do not disturb, it goes back to full volume after 30–45 minutes (not at night).
-- **Status by SMS (off by default):** a family member sends "Amparo 1234 status" (with the PIN chosen for this) and the phone replies with the battery, the last use and the ringer volume.
+- **Status by SMS (off by default):** a family member sends "Amparo 1234 status" (with the PIN chosen for this) and the phone replies with the battery, the last use and the ringer volume. If also allowed, SMS can change the unused hours, the sleep hours and turn the ringer up.
 - **SOS button (can be turned off):** a red button on the home screen. After a confirmation it sends an SMS to the family and calls the first family member on speaker.
 - **Reminders (can be turned off):** reminders (medicine, meals…), every day or on chosen weekdays, open full screen with sound and are read out loud. "Done" confirms; if nobody confirms within an hour, the family gets an SMS.
 - **Colour themes and text size:** light, dark, high contrast (black and yellow, for low vision) and warm; normal, large or extra large text.

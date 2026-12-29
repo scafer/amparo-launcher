@@ -206,6 +206,9 @@ public class MainActivity extends Activity {
             startForegroundService(new Intent(this, WatchService.class));
         } catch (Exception ignored) {
         }
+        load(hours, "hours", 12);
+        load(quietStart, "quietStart", 22);
+        load(quietEnd, "quietEnd", 8);
         refresh();
     }
 
@@ -568,8 +571,22 @@ public class MainActivity extends Activity {
 
     private EditText number(LinearLayout root, int label, String key, int def) {
         EditText e = field(root, label, key, "", InputType.TYPE_CLASS_NUMBER);
-        e.setText(String.valueOf(Prefs.getInt(this, key, def)));
+        load(e, key, def);
         return e;
+    }
+
+    /** The tag keeps what was loaded, to save only what was edited here: the rest may change by SMS meanwhile. */
+    private void load(EditText e, String key, int def) {
+        String v = String.valueOf(Prefs.getInt(this, key, def));
+        e.setText(v);
+        e.setTag(v);
+    }
+
+    private void saveNumber(EditText e, String key, int def, int min, int max) {
+        String v = e.getText().toString();
+        if (v.equals(e.getTag())) return;
+        Prefs.p(this).edit().putInt(key, intOf(e, def, min, max)).apply();
+        e.setTag(v);
     }
 
     // ---- SOS, reminders and appearance ----
@@ -622,6 +639,8 @@ public class MainActivity extends Activity {
             }
         });
         remotePin = field(root, R.string.remote_pin, "remotePin", "", InputType.TYPE_CLASS_NUMBER);
+        toggle(root, R.string.change_on, "remoteChange", false, null);
+        hint(root, R.string.change_hint);
     }
 
     private LinearLayout remindersBox;
@@ -934,12 +953,11 @@ public class MainActivity extends Activity {
         } else if (!r.isEmpty()) {
             remotePin.setError(getString(R.string.pin_rule));
         }
-        e.putString("name", name.getText().toString().trim())
-                .putInt("hours", intOf(hours, 12, 1, 72))
-                .putInt("quietStart", intOf(quietStart, 22, 0, 23))
-                .putInt("quietEnd", intOf(quietEnd, 8, 0, 23))
-                .putInt("delay", intOf(delay, 10, 0, 20))
-                .apply();
+        e.putString("name", name.getText().toString().trim()).apply();
+        saveNumber(hours, "hours", 12, 1, 72);
+        saveNumber(quietStart, "quietStart", 22, 0, 23);
+        saveNumber(quietEnd, "quietEnd", 8, 0, 23);
+        saveNumber(delay, "delay", 10, 0, 20);
     }
 
     /** Play "prominent disclosure": explain what is used and why before the system prompts. */

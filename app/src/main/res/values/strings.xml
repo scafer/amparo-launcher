@@ -179,4 +179,10 @@
     <string name="sms_back">Amparo: the phone was used again at %1$s.</string>
     <string name="sms_back_named">Amparo: %1$s\'s phone was used again at %2$s.</string>
     <string name="daily_on">Send \"all working\" by SMS every day, not only on Sundays</string>
+    <string name="change_on">Also allow changes by SMS</string>
+    <string name="change_hint">With \"Reply to status requests\" on, the same people and PIN can also send:\n\"Amparo 1234 hours 6\": hours unused before warning\n\"Amparo 1234 sleep 22 8\": sleep hours\n\"Amparo 1234 sound\": ringer to maximum\nEveryone in the list gets an SMS about each change.</string>
+    <string name="sms_change_off">Amparo: changes by SMS are turned off on this phone.</string>
+    <string name="sms_change_invalid">Amparo: nothing changed. Hours unused must be 1 to 72, and sleep hours 0 to 23.</string>
+    <string name="sms_change_done">Amparo: %1$s changed the settings by SMS. Warning after %2$d hours unused. Sleep hours: %3$d to %4$d.</string>
+    <string name="sms_change_sound">Amparo: %1$s asked by SMS to turn up the ringer.</string>
 </resources>

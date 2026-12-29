@@ -108,7 +108,7 @@
     <string name="privacy_policy">Privacybeleid</string>
     <string name="terms">Gebruiksvoorwaarden</string>
     <string name="disclosure_title">Voordat u toestemming geeft</string>
-    <string name="disclosure_text">Amparo Launcher gebruikt deze machtigingen alleen op deze telefoon:\n\n• Gesprekslijst en telefoon: om alleen de gekozen personen automatisch te beantwoorden en de laatste gemiste oproep te tonen.\n• Sms: om waarschuwingen alleen naar de gekozen familieleden te sturen (telefoon urenlang niet gebruikt, batterij bijna leeg, wekelijkse controle, SOS-knop, niet bevestigde herinnering). De app leest nooit sms\'jes.\n• Contacten: om namen en foto\'s te tonen en personen te kiezen.\n\nEr wordt niets naar de ontwikkelaar of iemand anders gestuurd.</string>
+    <string name="disclosure_text">Amparo Launcher gebruikt deze machtigingen alleen op deze telefoon:\n\n• Gesprekslijst en telefoon: om alleen de gekozen personen automatisch te beantwoorden en de laatste gemiste oproep te tonen.\n• Sms: om waarschuwingen alleen naar de gekozen familieleden te sturen (telefoon urenlang niet gebruikt, batterij bijna leeg, wekelijkse controle, SOS-knop, niet bevestigde herinnering). De app leest ontvangen sms\'jes alleen als je \"Status via sms\" aanzet, om die vragen te vinden.\n• Contacten: om namen en foto\'s te tonen en personen te kiezen.\n\nEr wordt niets naar de ontwikkelaar of iemand anders gestuurd.</string>
     <string name="disclosure_ok">Doorgaan</string>
     <string name="disclosure_later">Niet nu</string>
     <string name="say_time_hint">de tijd horen</string>
@@ -165,4 +165,13 @@
     <string name="reminder_days">Op welke dagen?</string>
     <string name="reminder_no_days">Kies minstens één dag</string>
     <string name="every_day">Elke dag</string>
+    <string name="sec_remote">Status via sms</string>
+    <string name="remote_hint">Wie in \"Wie de waarschuwingen krijgt\" staat, kan vragen hoe het met de telefoon is: stuur de sms \"Amparo 1234 status\", met deze pincode in plaats van 1234. De telefoon antwoordt met de batterij, het laatste gebruik en het belvolume. Het moet een sms zijn, geen chatbericht (RCS).</string>
+    <string name="remote_on">Statusvragen beantwoorden</string>
+    <string name="remote_pin">Pincode voor deze vragen (4 of meer cijfers, anders dan de pincode van de instellingen)</string>
+    <string name="sms_ringer">Belvolume: %1$d%%.</string>
+    <string name="sms_details">Laatst gebruikt: %1$s. Batterij %2$d%%.</string>
+    <string name="sms_back">Amparo: de telefoon is om %1$s weer gebruikt.</string>
+    <string name="sms_back_named">Amparo: de telefoon van %1$s is om %2$s weer gebruikt.</string>
+    <string name="daily_on">De sms \"alles werkt\" elke dag sturen, niet alleen op zondag</string>
 </resources>

@@ -113,7 +113,7 @@
     <string name="privacy_url" translatable="false">https://scafer.github.io/amparo/privacy.html</string>
     <string name="terms_url" translatable="false">https://scafer.github.io/amparo/terms.html</string>
     <string name="disclosure_title">Before you allow</string>
-    <string name="disclosure_text">Amparo Launcher uses these permissions only on this phone:\n\n• Call log and phone: to answer automatically only the people you chose, and to show the last missed call.\n• SMS: to send warnings only to the family members you chose (phone unused for hours, low battery, weekly check, SOS button, reminder not confirmed). The app never reads SMS.\n• Contacts: to show names and photos and to choose people.\n\nNothing is sent to the developer or to anyone else.</string>
+    <string name="disclosure_text">Amparo Launcher uses these permissions only on this phone:\n\n• Call log and phone: to answer automatically only the people you chose, and to show the last missed call.\n• SMS: to send warnings only to the family members you chose (phone unused for hours, low battery, weekly check, SOS button, reminder not confirmed). The app only reads received SMS if you turn on \"Status by SMS\", to find those requests.\n• Contacts: to show names and photos and to choose people.\n\nNothing is sent to the developer or to anyone else.</string>
     <string name="disclosure_ok">Continue</string>
     <string name="disclosure_later">Not now</string>
     <string name="say_time_hint">hear the time</string>
@@ -170,4 +170,13 @@
     <string name="reminder_days">On which days?</string>
     <string name="reminder_no_days">Choose at least one day</string>
     <string name="every_day">Every day</string>
+    <string name="sec_remote">Status by SMS</string>
+    <string name="remote_hint">Anyone in \"Who gets the warnings\" can ask how the phone is: they send the SMS \"Amparo 1234 status\", with this PIN instead of 1234. The phone replies with the battery, the last use and the ringer volume. It must be an SMS, not a chat (RCS) message.</string>
+    <string name="remote_on">Reply to status requests</string>
+    <string name="remote_pin">PIN for these requests (4 or more digits, different from the settings PIN)</string>
+    <string name="sms_ringer">Ringer volume: %1$d%%.</string>
+    <string name="sms_details">Last used: %1$s. Battery %2$d%%.</string>
+    <string name="sms_back">Amparo: the phone was used again at %1$s.</string>
+    <string name="sms_back_named">Amparo: %1$s\'s phone was used again at %2$s.</string>
+    <string name="daily_on">Send \"all working\" by SMS every day, not only on Sundays</string>
 </resources>

@@ -19,13 +19,19 @@ final class Prefs {
         return p(c).getInt(key, def);
     }
 
-    /** Time of the last real use (unlock or charger connected). */
+    /** Time of the last real use (unlock, charger, call or a touch on an app screen). */
     static long lastActivity(Context c) {
         SharedPreferences s = p(c);
         if (!s.contains("last")) {
             s.edit().putLong("last", System.currentTimeMillis()).apply();
         }
         return s.getLong("last", System.currentTimeMillis());
+    }
+
+    /** The person used the phone (unlock, touch, answered call), unlike the charger, which a power cut also triggers. */
+    static void used(Context c) {
+        touch(c);
+        Monitor.backInUse(c);
     }
 
     static void touch(Context c) {
@@ -40,7 +46,7 @@ final class Prefs {
      * USER_PRESENT. At most one write per minute.
      */
     static void touchSoon(Context c) {
-        if (System.currentTimeMillis() - p(c).getLong("last", 0) > 60000) touch(c);
+        if (System.currentTimeMillis() - p(c).getLong("last", 0) > 60000) used(c);
     }
 
     /** Photo chosen in settings for this number's button (may not exist). */

@@ -112,7 +112,7 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="terms">Conditions d\'utilisation</string>
     <string name="disclosure_title">Avant d\'autoriser</string>
-    <string name="disclosure_text">Amparo Launcher utilise ces autorisations uniquement sur ce téléphone :\n\n• Journal d\'appels et téléphone : pour répondre automatiquement uniquement aux personnes choisies et afficher le dernier appel manqué.\n• SMS : pour envoyer des alertes uniquement aux proches choisis (téléphone inutilisé pendant des heures, batterie faible, vérification hebdomadaire, bouton SOS, rappel non confirmé). L\'app ne lit jamais les SMS.\n• Contacts : pour afficher les noms et les photos et choisir des personnes.\n\nRien n\'est envoyé au développeur ni à personne d\'autre.</string>
+    <string name="disclosure_text">Amparo Launcher utilise ces autorisations uniquement sur ce téléphone :\n\n• Journal d\'appels et téléphone : pour répondre automatiquement uniquement aux personnes choisies et afficher le dernier appel manqué.\n• SMS : pour envoyer des alertes uniquement aux proches choisis (téléphone inutilisé pendant des heures, batterie faible, vérification hebdomadaire, bouton SOS, rappel non confirmé). L\'app ne lit les SMS reçus que si vous activez \"État par SMS\", pour trouver ces demandes.\n• Contacts : pour afficher les noms et les photos et choisir des personnes.\n\nRien n\'est envoyé au développeur ni à personne d\'autre.</string>
     <string name="disclosure_ok">Continuer</string>
     <string name="disclosure_later">Pas maintenant</string>
     <string name="say_time_hint">entendre l\'heure</string>
@@ -169,4 +169,13 @@
     <string name="reminder_days">Quels jours ?</string>
     <string name="reminder_no_days">Choisissez au moins un jour</string>
     <string name="every_day">Tous les jours</string>
+    <string name="sec_remote">État par SMS</string>
+    <string name="remote_hint">Les personnes de \"Qui reçoit les alertes\" peuvent demander l\'état du téléphone : elles envoient le SMS \"Amparo 1234 état\", avec ce PIN à la place de 1234. Le téléphone répond avec la batterie, la dernière utilisation et le volume de la sonnerie. Il faut un SMS, pas un message de chat (RCS).</string>
+    <string name="remote_on">Répondre aux demandes d\'état</string>
+    <string name="remote_pin">PIN pour ces demandes (4 chiffres ou plus, différent du PIN des réglages)</string>
+    <string name="sms_ringer">Volume de la sonnerie : %1$d %%.</string>
+    <string name="sms_details">Dernière utilisation : %1$s. Batterie %2$d %%.</string>
+    <string name="sms_back">Amparo : le téléphone a été réutilisé à %1$s.</string>
+    <string name="sms_back_named">Amparo : le téléphone de %1$s a été réutilisé à %2$s.</string>
+    <string name="daily_on">Envoyer le SMS \"tout fonctionne\" tous les jours, pas seulement le dimanche</string>
 </resources>

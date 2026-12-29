@@ -108,7 +108,7 @@
     <string name="privacy_policy">Datenschutzerklärung</string>
     <string name="terms">Nutzungsbedingungen</string>
     <string name="disclosure_title">Bevor Sie erlauben</string>
-    <string name="disclosure_text">Amparo Launcher nutzt diese Berechtigungen nur auf diesem Telefon:\n\n• Anrufliste und Telefon: um nur Anrufe der ausgewählten Personen automatisch anzunehmen und den letzten verpassten Anruf anzuzeigen.\n• SMS: um Warnungen nur an die ausgewählten Angehörigen zu senden (Telefon stundenlang unbenutzt, Akku schwach, wöchentliche Prüfung, SOS-Taste, nicht bestätigte Erinnerung). Die App liest niemals SMS.\n• Kontakte: um Namen und Fotos anzuzeigen und Personen auszuwählen.\n\nNichts wird an den Entwickler oder an andere gesendet.</string>
+    <string name="disclosure_text">Amparo Launcher nutzt diese Berechtigungen nur auf diesem Telefon:\n\n• Anrufliste und Telefon: um nur Anrufe der ausgewählten Personen automatisch anzunehmen und den letzten verpassten Anruf anzuzeigen.\n• SMS: um Warnungen nur an die ausgewählten Angehörigen zu senden (Telefon stundenlang unbenutzt, Akku schwach, wöchentliche Prüfung, SOS-Taste, nicht bestätigte Erinnerung). Die App liest empfangene SMS nur, wenn \"Status per SMS\" eingeschaltet ist, um diese Anfragen zu finden.\n• Kontakte: um Namen und Fotos anzuzeigen und Personen auszuwählen.\n\nNichts wird an den Entwickler oder an andere gesendet.</string>
     <string name="disclosure_ok">Weiter</string>
     <string name="disclosure_later">Nicht jetzt</string>
     <string name="say_time_hint">die Uhrzeit hören</string>
@@ -165,4 +165,13 @@
     <string name="reminder_days">An welchen Tagen?</string>
     <string name="reminder_no_days">Mindestens einen Tag wählen</string>
     <string name="every_day">Jeden Tag</string>
+    <string name="sec_remote">Status per SMS</string>
+    <string name="remote_hint">Wer in \"Wer die Warnungen erhält\" steht, kann nach dem Zustand des Handys fragen: mit der SMS \"Amparo 1234 status\", mit dieser PIN statt 1234. Das Handy antwortet mit Akku, letzter Nutzung und Klingellautstärke. Es muss eine SMS sein, keine Chat-Nachricht (RCS).</string>
+    <string name="remote_on">Statusanfragen beantworten</string>
+    <string name="remote_pin">PIN für diese Anfragen (mindestens 4 Ziffern, anders als die PIN der Einstellungen)</string>
+    <string name="sms_ringer">Klingellautstärke: %1$d %%.</string>
+    <string name="sms_details">Zuletzt benutzt: %1$s. Akku %2$d %%.</string>
+    <string name="sms_back">Amparo: Das Handy wurde um %1$s wieder benutzt.</string>
+    <string name="sms_back_named">Amparo: Das Handy von %1$s wurde um %2$s wieder benutzt.</string>
+    <string name="daily_on">Die SMS \"Alles funktioniert\" jeden Tag senden, nicht nur sonntags</string>
 </resources>

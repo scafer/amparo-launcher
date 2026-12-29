@@ -39,7 +39,7 @@ Output: `app/build/outputs/bundle/release/app-release.aab`. For every update, in
 
 ## 4. The biggest risk: SMS and call log permissions
 
-The app uses `SEND_SMS` and `READ_CALL_LOG`. Google only allows them for the default SMS or phone app, or for apps with an **approved exception** in the Permissions Declaration Form. Exceptions are decided case by case. Google lists emergency/safety SMS alerts among them, and that is where this app fits best:
+The app uses `SEND_SMS`, `RECEIVE_SMS` ("Status by SMS") and `READ_CALL_LOG`. Google only allows them for the default SMS or phone app, or for apps with an **approved exception** in the Permissions Declaration Form. Exceptions are decided case by case. Google lists emergency/safety SMS alerts among them, and that is where this app fits best:
 
 - **`SEND_SMS`:** request the exception as a safety alert to family (phone unused, low battery). Attach a video of the setup and of the SMS arriving.
 - **`READ_CALL_LOG`:** used to know who is calling (answer only chosen people) and to show the missed call. **This is the most likely to be refused.**

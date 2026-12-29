@@ -9,12 +9,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ServiceInfo;
+import android.media.AudioManager;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.SystemClock;
 
 /**
- * Persistent service. Records only screen UNLOCKS, charger CONNECTIONS and low battery.
+ * Persistent service. Records only screen UNLOCKS, charger CONNECTIONS, CALLS (that one took place) and low battery.
  * Does not read messages, apps, location or the screen.
  */
 public class WatchService extends Service {
@@ -30,9 +32,14 @@ public class WatchService extends Service {
             if (Intent.ACTION_POWER_CONNECTED.equals(i.getAction())) {
                 Prefs.p(c).edit().putBoolean("lowSent", false).apply();
             }
-            Prefs.touch(c);
+            if (Intent.ACTION_USER_PRESENT.equals(i.getAction())) Prefs.used(c);
+            else Prefs.touch(c);
         }
     };
+
+    /** AudioManager.OnModeChangedListener (Android 12+): the only sign of WhatsApp and Telegram calls. */
+    private Object callMode;
+    private long talkingSince = 0;
 
     @Override
     public void onCreate() {
@@ -61,6 +68,22 @@ public class WatchService extends Service {
         } else {
             registerReceiver(activity, f); // only receives system broadcasts
         }
+        if (Build.VERSION.SDK_INT >= 31) {
+            AudioManager.OnModeChangedListener l = new AudioManager.OnModeChangedListener() {
+                @Override
+                public void onModeChanged(int mode) {
+                    long now = SystemClock.elapsedRealtime();
+                    if (mode == AudioManager.MODE_IN_COMMUNICATION) {
+                        if (talkingSince == 0) talkingSince = now;
+                        return;
+                    }
+                    if (talkingSince != 0 && now - talkingSince >= Monitor.TALK_MS) Prefs.touch(WatchService.this);
+                    talkingSince = 0;
+                }
+            };
+            getSystemService(AudioManager.class).addOnModeChangedListener(getMainExecutor(), l);
+            callMode = l;
+        }
         Monitor.schedule(this);
     }
 
@@ -74,6 +97,10 @@ public class WatchService extends Service {
         try {
             unregisterReceiver(activity);
         } catch (Exception ignored) {
+        }
+        if (Build.VERSION.SDK_INT >= 31) {
+            getSystemService(AudioManager.class)
+                    .removeOnModeChangedListener((AudioManager.OnModeChangedListener) callMode);
         }
         super.onDestroy();
     }

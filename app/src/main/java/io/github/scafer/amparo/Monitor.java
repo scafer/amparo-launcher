@@ -7,9 +7,7 @@ import android.content.Intent;
 import android.app.NotificationManager;
 import android.media.AudioManager;
 import android.os.Build;
-import android.telephony.SmsManager;
 
-import java.util.ArrayList;
 import java.util.Calendar;
 
 /** Checks for inactivity and sends the warning SMS. */
@@ -38,20 +36,39 @@ final class Monitor {
         return start > end ? (h >= start || h < end) : (h >= start && h < end);
     }
 
-    /** Hours unused, not counting sleep hours. */
+    /** Shortest auto-answered (or app) call that counts as use: a shorter one may mean nobody spoke. */
+    static final long TALK_MS = 60 * 1000L;
+
+    /** Hours unused: stops during sleep hours and starts again from 0 when they end. */
     static double awakeHours(Context c, long from, long to) {
         long steps = 0;
+        boolean slept = false;
         for (long t = from; t < to; t += STEP_MS) {
-            if (!inQuiet(c, t)) steps++;
+            if (inQuiet(c, t)) {
+                slept = true;
+                continue;
+            }
+            if (slept) steps = 0;
+            slept = false;
+            steps++;
         }
         return steps * STEP_MS / 3600000.0;
     }
 
+    /** The count restarts every morning: a limit longer than the waking day would never be reached. */
+    private static int limitHours(Context c) {
+        int limit = Prefs.getInt(c, "hours", 12);
+        int sleep = Math.floorMod(Prefs.getInt(c, "quietEnd", 8) - Prefs.getInt(c, "quietStart", 22), 24);
+        if (sleep > 0) limit = Math.min(limit, 24 - sleep - 1);
+        return Math.max(1, limit);
+    }
+
     static void check(Context c) {
+        SmsOutbox.retry(c);
         Reminders.escalate(c);
         long now = System.currentTimeMillis();
         long last = Prefs.lastActivity(c);
-        int limit = Math.max(1, Prefs.getInt(c, "hours", 12));
+        int limit = limitHours(c);
         if (awakeHours(c, last, now) < limit) return;
 
         long lastAlert = Prefs.p(c).getLong("lastAlert", 0);
@@ -61,26 +78,60 @@ final class Monitor {
         String name = Prefs.get(c, "name", "");
         String msg = name.isEmpty() ? c.getResources().getQuantityString(R.plurals.sms_idle, limit, limit)
                 : c.getResources().getQuantityString(R.plurals.sms_idle_named, limit, name, limit);
+        msg += " " + c.getString(R.string.sms_details, lastUse(c), battery(c));
         if (send(c, msg) > 0) {
-            Prefs.p(c).edit().putLong("lastAlert", now).apply();
+            Prefs.p(c).edit().putLong("lastAlert", now).putString("alertMsg", msg).apply();
         }
     }
 
-    /** On Sundays (12:00-20:00), a short SMS saying all is working. If it does not arrive, something has stopped. */
+    /** The person used the phone after an inactivity warning: tells the family. */
+    static void backInUse(Context c) {
+        String alert = Prefs.get(c, "alertMsg", "");
+        if (alert.isEmpty()) return;
+        SmsOutbox.drop(c, alert);
+        String name = Prefs.get(c, "name", "");
+        String time = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.ROOT).format(new java.util.Date());
+        if (send(c, name.isEmpty() ? c.getString(R.string.sms_back, time)
+                : c.getString(R.string.sms_back_named, name, time)) > 0) {
+            Prefs.p(c).edit().remove("alertMsg").apply();
+        }
+    }
+
+    private static String lastUse(Context c) {
+        return new java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT)
+                .format(new java.util.Date(Prefs.lastActivity(c)));
+    }
+
+    private static int battery(Context c) {
+        return c.getSystemService(android.os.BatteryManager.class)
+                .getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
+    }
+
+    /** On Sundays, or every day if chosen (12:00-20:00), a short SMS saying all is working. If it does not arrive, something has stopped. */
     static void weekly(Context c) {
         long now = System.currentTimeMillis();
         Calendar cal = Calendar.getInstance();
         int h = cal.get(Calendar.HOUR_OF_DAY);
-        if (cal.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY || h < 12 || h >= 20) return;
-        if (now - Prefs.p(c).getLong("lastWeekly", 0) < 3 * 24 * 3600000L) return;
+        boolean daily = Prefs.p(c).getBoolean("daily", false);
+        if (!daily && cal.get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY || h < 12 || h >= 20) return;
+        if (now - Prefs.p(c).getLong("lastWeekly", 0) < (daily ? 16 : 3 * 24) * 3600000L) return;
+        if (send(c, status(c)) > 0) Prefs.p(c).edit().putLong("lastWeekly", now).apply();
+    }
+
+    /** "All working", with the battery level and the last use. */
+    static String status(Context c) {
         String name = Prefs.get(c, "name", "");
-        int battery = c.getSystemService(android.os.BatteryManager.class)
-                .getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
-        String last = new java.text.SimpleDateFormat("dd/MM HH:mm", java.util.Locale.ROOT)
-                .format(new java.util.Date(Prefs.lastActivity(c)));
-        String msg = name.isEmpty() ? c.getString(R.string.sms_weekly, battery, last)
-                : c.getString(R.string.sms_weekly_named, name, battery, last);
-        if (send(c, msg) > 0) Prefs.p(c).edit().putLong("lastWeekly", now).apply();
+        return name.isEmpty() ? c.getString(R.string.sms_weekly, battery(c), lastUse(c))
+                : c.getString(R.string.sms_weekly_named, name, battery(c), lastUse(c));
+    }
+
+    /** 0 on silent, vibrate or Do not disturb. */
+    static int ringerPercent(Context c) {
+        AudioManager am = c.getSystemService(AudioManager.class);
+        boolean dnd = c.getSystemService(NotificationManager.class).getCurrentInterruptionFilter()
+                != NotificationManager.INTERRUPTION_FILTER_ALL;
+        if (dnd || am.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) return 0;
+        return am.getStreamVolume(AudioManager.STREAM_RING) * 100 / am.getStreamMaxVolume(AudioManager.STREAM_RING);
     }
 
     private static final long RESTORE_AFTER_MS = 30 * 60 * 1000L;
@@ -173,20 +224,11 @@ final class Monitor {
         }
     }
 
-    /** Returns how many SMS were handed to the system. */
+    /** To everyone in "Who gets the warnings". Returns how many SMS were handed to the system. */
     static int send(Context c, String msg) {
         int sent = 0;
-        try {
-            SmsManager sm = Build.VERSION.SDK_INT >= 31
-                    ? c.getSystemService(SmsManager.class)
-                    : SmsManager.getDefault();
-            ArrayList<String> parts = sm.divideMessage(msg);
-            for (String[] p : Prefs.people(c, "family")) {
-                sm.sendMultipartTextMessage(p[1], null, parts, null, null);
-                sent++;
-            }
-        } catch (Exception e) {
-            // No permission or no mobile network: tries again on the next cycle.
+        for (String[] p : Prefs.people(c, "family")) {
+            if (SmsOutbox.send(c, p[1], msg)) sent++;
         }
         return sent;
     }

@@ -112,7 +112,7 @@
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="terms">Condizioni d\'uso</string>
     <string name="disclosure_title">Prima di consentire</string>
-    <string name="disclosure_text">Amparo Launcher usa questi permessi solo su questo telefono:\n\n• Registro chiamate e telefono: per rispondere automaticamente solo alle persone scelte e mostrare l\'ultima chiamata persa.\n• SMS: per inviare avvisi solo ai familiari scelti (telefono inutilizzato per ore, batteria scarica, controllo settimanale, pulsante SOS, promemoria non confermato). L\'app non legge mai gli SMS.\n• Contatti: per mostrare nomi e foto e scegliere le persone.\n\nNulla viene inviato allo sviluppatore né ad altri.</string>
+    <string name="disclosure_text">Amparo Launcher usa questi permessi solo su questo telefono:\n\n• Registro chiamate e telefono: per rispondere automaticamente solo alle persone scelte e mostrare l\'ultima chiamata persa.\n• SMS: per inviare avvisi solo ai familiari scelti (telefono inutilizzato per ore, batteria scarica, controllo settimanale, pulsante SOS, promemoria non confermato). L\'app legge gli SMS ricevuti solo se attivi \"Stato via SMS\", per trovare queste richieste.\n• Contatti: per mostrare nomi e foto e scegliere le persone.\n\nNulla viene inviato allo sviluppatore né ad altri.</string>
     <string name="disclosure_ok">Continua</string>
     <string name="disclosure_later">Non ora</string>
     <string name="say_time_hint">sentire l\'ora</string>
@@ -169,4 +169,13 @@
     <string name="reminder_days">In quali giorni?</string>
     <string name="reminder_no_days">Scegli almeno un giorno</string>
     <string name="every_day">Tutti i giorni</string>
+    <string name="sec_remote">Stato via SMS</string>
+    <string name="remote_hint">Chi è in \"Chi riceve gli avvisi\" può chiedere come sta il telefono: invia l\'SMS \"Amparo 1234 stato\", con questo PIN al posto di 1234. Il telefono risponde con la batteria, l\'ultimo utilizzo e il volume della suoneria. Deve essere un SMS, non un messaggio di chat (RCS).</string>
+    <string name="remote_on">Rispondere alle richieste di stato</string>
+    <string name="remote_pin">PIN per queste richieste (4 o più cifre, diverso dal PIN delle impostazioni)</string>
+    <string name="sms_ringer">Volume della suoneria: %1$d%%.</string>
+    <string name="sms_details">Ultimo utilizzo: %1$s. Batteria %2$d%%.</string>
+    <string name="sms_back">Amparo: il telefono è stato usato di nuovo alle %1$s.</string>
+    <string name="sms_back_named">Amparo: il telefono di %1$s è stato usato di nuovo alle %2$s.</string>
+    <string name="daily_on">Inviare l\'SMS \"tutto funziona\" ogni giorno, non solo la domenica</string>
 </resources>

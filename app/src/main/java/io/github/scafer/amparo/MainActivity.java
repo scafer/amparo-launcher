@@ -116,6 +116,8 @@ public class MainActivity extends Activity {
         quietStart = number(more, R.string.f_quiet_start, "quietStart", 22);
         quietEnd = number(more, R.string.f_quiet_end, "quietEnd", 8);
         delay = number(more, R.string.f_delay, "delay", 10);
+        toggle(more, R.string.daily_on, "daily", false, null);
+        remoteSection(more);
         status = new TextView(this);
         status.setTextSize(15);
         status.setPadding(0, pad, 0, 0);
@@ -606,6 +608,22 @@ public class MainActivity extends Activity {
 
     private TextView sosNote;
 
+    private EditText remotePin;
+    private android.widget.Switch remote;
+
+    private void remoteSection(LinearLayout root) {
+        title(root, R.string.sec_remote);
+        hint(root, R.string.remote_hint);
+        remote = toggle(root, R.string.remote_on, "remote", false, new Runnable() {
+            public void run() {
+                if (remote.isChecked() && !has(Manifest.permission.RECEIVE_SMS)) {
+                    requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS}, 2);
+                }
+            }
+        });
+        remotePin = field(root, R.string.remote_pin, "remotePin", "", InputType.TYPE_CLASS_NUMBER);
+    }
+
     private LinearLayout remindersBox;
     private View remindersAdd;
 
@@ -909,6 +927,13 @@ public class MainActivity extends Activity {
         } else if (!p.isEmpty()) {
             pin.setError(getString(R.string.pin_rule)); // a short PIN is not saved
         }
+        String r = remotePin.getText().toString().trim();
+        if (r.matches("[0-9]{4,}")) {
+            e.putString("remotePin", r);
+            remotePin.setError(null);
+        } else if (!r.isEmpty()) {
+            remotePin.setError(getString(R.string.pin_rule));
+        }
         e.putString("name", name.getText().toString().trim())
                 .putInt("hours", intOf(hours, 12, 1, 72))
                 .putInt("quietStart", intOf(quietStart, 22, 0, 23))
@@ -949,6 +974,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        if (code == 2 && !has(Manifest.permission.RECEIVE_SMS)) remote.setChecked(false);
         refresh();
     }
 

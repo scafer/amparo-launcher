@@ -9,9 +9,12 @@ A simpler phone for people who need less complication: older people, people with
    **Apps:** a button with up to 6 apps chosen by the family member (e.g. Camera, Gallery, WhatsApp). With no apps chosen, the button is hidden. The home button always returns to the home screen.
 5. **Missed call** (ordinary or WhatsApp) appears as a red card on the home screen; tapping it calls back.
 6. **SMS to the family:**
-   - if the phone is not used for X hours (12 by default), not counting sleep hours;
+   - if the phone is not used for X hours (12 by default). The count stops during sleep hours and starts again from 0 when they end, so the limit is at most the waking hours minus 1 (13 with sleep from 22 to 8). Unlocking, the charger, touching an Amparo screen and answering a call count as use; missed calls do not. A call Amparo answered by itself counts only if it lasts 1 minute (the same for any WhatsApp and Telegram call, Android 12+);
+     The warning says when the phone was last used and its battery level. When the person uses the phone again (the charger alone is not enough), another SMS says so;
    - when the battery runs low (once per discharge);
-   - every Sunday (12:00–20:00): "all working", with the battery level and the last use. If it stops arriving, something has stopped.
+   - every Sunday, or every day if turned on in More options (12:00–20:00): "all working", with the battery level and the last use. If it stops arriving, something has stopped.
+   - in reply to **"Amparo 1234 status"**, if **Status by SMS** is on (More options; off by default): battery, last use and ringer volume. Only for people in "Who gets the warnings" and with the PIN chosen there; after 3 wrong PINs it ignores requests for 1 hour. It must be sent as SMS, not RCS chat.
+   An SMS that cannot leave the phone (no signal, airplane mode) is tried again about every 15 minutes, for up to a day.
 7. **SOS button** (on by default, can be turned off): red, at the bottom of the home screen. It asks "Ask the family for help?"; the big red button sends an SMS to everyone in "Who gets the warnings" and calls the first one on speaker. Hidden while that list is empty.
 8. **Reminders** (on by default, can be turned off; none until the family adds them): at the chosen time (every day, or only on the weekdays ticked when adding it) the phone shows the reminder full screen (also when locked), plays a sound and reads it out loud every 30 s for up to 10 minutes. **Done** confirms; **Later** leaves an orange card on the home screen. Not confirmed within an hour: one SMS to the family.
 9. **Appearance:** colours (light, dark, high contrast black and yellow, warm) and text size (normal, large, extra large) for the person's screens.
@@ -64,6 +67,7 @@ To get back to the settings: **hold the clock for 5 seconds** on the home screen
 - [ ] Every home screen button: every way to call
 - [ ] Holding the clock asks for the PIN; so does the app icon
 - [ ] Real warning: set "Hours unused" to 1, leave the phone idle, confirm the SMS, then set it back to 12
+- [ ] Status by SMS (if turned on): "Amparo PIN status" gets a reply; with a wrong PIN it does not
 - [ ] SOS: the family gets the SMS and the first one is called
 - [ ] A reminder 2 minutes ahead, with the screen off: it turns the screen on, rings and speaks; "Done" removes it
 - [ ] Restart the phone and repeat the tests
